@@ -113,11 +113,43 @@ class EditorTests(unittest.TestCase):
 
     def test_reject_revise_recheck_submit(self):
         bad={'passed':False,'issues':['Remove unsupported rain claim'],'claims':[]}
+        revised = copy.deepcopy(ARTICLE)
+        revised['paragraphs'][0]['text'] += ' The orbit is observable.'
         e=self.make([TOPIC,{'action':'draft'},ARTICLE,{'action':'check'},bad,
-            {'action':'revise','instructions':'Remove rain claim'},ARTICLE,
+            {'action':'revise','instructions':'Remove rain claim'},revised,
             {'action':'check'},REVIEW,{'action':'submit'}])
         self.assertIsNotNone(e.run());self.assertEqual(e.revisions,1)
         self.assertIn('Remove unsupported rain claim',e.model.inputs[6]['feedback'])
+    def test_factual_failure_cannot_spend_on_unchanged_recheck(self):
+        bad = {'passed': False, 'issues': ['Unsupported erosion mechanism'], 'claims': []}
+        e = self.make([TOPIC, {'action':'draft'}, ARTICLE, {'action':'check'}, bad,
+                       {'action':'check'}, {'action':'escalate','question':'Need evidence'}])
+        self.assertIsNone(e.run())
+        self.assertEqual(len(e.model.inputs), 7)
+        self.assertIn('instead of rechecking', e.history[3]['feedback'][0])
+        self.assertTrue(e.model.inputs[5]['factual_failure_on_current_draft'])
+        self.assertEqual(e.model.inputs[5]['history'][2]['factual_issues'], bad['issues'])
+
+    def test_pr29_research_then_revise_with_new_citation(self):
+        url = 'https://science.nasa.gov/moon/lunar-craters/'
+        self.assertIn(url, SOURCES)
+        bad = {'passed':False, 'issues':['Unsupported crater preservation mechanism'], 'claims':[]}
+        revised = copy.deepcopy(ARTICLE)
+        revised['paragraphs'][0]['sources'].append(url)
+        revised['paragraphs'][0]['text'] += ' Limited erosion preserves craters.'
+        review = copy.deepcopy(REVIEW)
+        review['claims'].append({'paragraph':0,'claim':'Limited erosion preserves craters.',
+                                 'source_url':url,'evidence_quote':'Limited erosion preserves craters.'})
+        e = self.make([TOPIC, {'action':'draft'}, ARTICLE, {'action':'check'}, bad,
+                       {'action':'research','source_urls':[url]}, {'action':'revise'}, revised,
+                       {'action':'check'}, review, {'action':'submit'}],
+                      fetch=lambda u: dict(SOURCE, url=u, text='Limited erosion preserves craters.'))
+        self.assertIsNotNone(e.run())
+        self.assertEqual(e.researches, 1)
+        self.assertEqual(e.revisions, 1)
+        self.assertIn(url, e.draft['paragraphs'][0]['sources'])
+        self.assertEqual(e.model.inputs[7]['sources'][-1]['url'], url)
+
     def test_style_only_at_revision_limit_submits_with_notes(self):
         style = dict(REVIEW, style_suggestions=['Paragraph 4 repeats an explanation.'])
         e = self.make([TOPIC, {'action':'draft'}, ARTICLE, {'action':'check'}, style,
