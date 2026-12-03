@@ -127,8 +127,16 @@ class WorkflowPreflight(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             folder = Path(d)
             gh = folder / 'gh'
-            gh.write_text('#!/bin/sh\n' + ('exit 1\n' if failure else
-                'case "$2" in list) printf "%s\\n" "$TEST_PENDING";; *"/files?"*) printf "%s\\n" "$TEST_FILES";; *"/pulls/"*) printf "%040d\\n" 1;; --method) printf "%s\\n" "$TEST_RECORD";; *) printf "%s\\n" "$TEST_BRANCH";; esac\n'))
+            gh.write_text('#!/bin/sh\n' + ('exit 1\n' if failure else r'''
+case "$1 $2 $3" in
+    'pr list '*) printf '%s\n' "$TEST_PENDING" ;;
+    'api --paginate repos/test/repo/pulls/'*'/files?'*) printf '%s\n' "$TEST_FILES" ;;
+    'api repos/test/repo/pulls/'*) printf '%040d\n' 1 ;;
+    'api --method GET') printf '%s\n' "$TEST_RECORD" ;;
+    'api --paginate repos/test/repo/branches?'*) printf '%s\n' "$TEST_BRANCH" ;;
+    *) printf 'Unexpected gh arguments: %s\n' "$*" >&2; exit 1 ;;
+esac
+'''))
             gh.chmod(0o755)
             output = folder / 'output'
             env = dict(os.environ, PATH=d + ':' + os.environ['PATH'], GITHUB_OUTPUT=str(output),
@@ -154,6 +162,7 @@ class WorkflowPreflight(unittest.TestCase):
     def test_unknown_escalation_fails_closed(self):
         code, output = self.preflight(pending='29', files='publication/escalations/2026-11-25.json')
         self.assertEqual(code, 0); self.assertIn('exists=true', output)
+        self.assertIn('unrecognized escalation requires resolution', self.summary)
     def test_authentication_failure_stops_workflow(self):
         code, output = self.preflight(failure=True)
         self.assertNotEqual(code, 0); self.assertNotIn('recover=true', output)
