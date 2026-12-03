@@ -28,9 +28,16 @@ escalate for conflicting sources, unclear editorial decisions, or insufficient b
 Use concise reasons, not private chain-of-thought. Do not lower validation standards or
 fabricate citations. You have limited decisions and model calls: leave room for writing,
 checking and a submit decision. Recheck after each revision before revising again.
-A quote_match diagnostic is a review citation error, not proof of a false article claim.
-Use check again on the unchanged draft with the diagnostic feedback to repair quotations;
-revise the article only for identified factual or unsupported claims.
+A quote_match diagnostic alone is a review citation error, not proof of a false article claim.
+Only when the factual verdict passed and evidence repair is available, check the unchanged
+draft to repair quotations. If a material claim failed factual review, do not recheck unchanged.
+For a plausible but unsupported central explanation, first seek directly relevant evidence
+from the remaining approved research catalog (including after drafting), then revise to cite
+the new evidence in the affected paragraph. Research alone does not change its citations.
+If no relevant source remains, remove or narrow the unsupported claim, or choose a different
+topic if the claim is essential. Compare previous factual issues in history: if a revision
+failed to resolve an objection, change strategy (new evidence, removal, or topic change),
+not merely wording. Reserve escalation for issues that cannot be resolved within these limits.
 Style alone must not cause escalation: submit with suggestions when revisions run out. Stop rather than looping without improvement.'''
 
 WRITE_PROMPT = '''Write or revise a factual 250–650 word lunar article in original language.
@@ -38,6 +45,8 @@ Return JSON {title, slug, category, paragraphs: [{text, sources: [url]}]}.
 Category: science/history/observing/exploration. Use only the supplied retrieved sources.
 Each paragraph needs supporting citations. Correct every identified unsupported statement.
 Remove claims you cannot support; do not pad with assertions about what a source omits.
+When new evidence addresses a review issue, cite its URL in the affected paragraph and
+ensure the wording matches the evidence. Do not reintroduce an unsupported claim elsewhere.
 Do not call the Moon airless without explaining its tenuous exosphere. Explain uncertainty
 only where the evidence supports it. No invented news, dates, quotes or viewing forecasts.'''
 
@@ -57,7 +66,12 @@ Fail if any blocking issue remains. Pass with style suggestions if facts are sup
 CHECK_PROMPT += ''' Accept faithful paraphrases and ordinary editorial language that preserve material meaning.
 Distinguish contradictions or materially misleading claims from unsupported inference and evidence transcription
 or citation errors. Unsupported inference blocks passage until supported, qualified, or removed. Check numbers,
-dates, mechanisms, scope, uncertainty, negation and contradictions strictly; do not infer support from similarity.'''
+dates, mechanisms, scope, uncertainty, negation and contradictions strictly; do not infer support from similarity.
+Do not block a faithful paraphrase over a harmless, non-material descriptive adjective or ordinary
+editorial phrasing solely because that exact word is absent from the source. Assess whether it
+changes the factual meaning, scale, comparison, or reader's understanding; if not, put any concern
+in style_suggestions. A causal explanation, quantitative or meaningful comparative claim is material
+and requires actual supporting evidence. Exact contiguous evidence quotes and coverage remain mandatory.'''
 
 REPAIR_PROMPT = '''Independently reassess each listed claim against its paragraph and the supplied source snapshots.
 Return JSON {repairs: [{claim_index, supported: boolean, reason, source_url, evidence_quote}]} with exactly
@@ -78,6 +92,7 @@ class Editor:
         self.feedback = []; self.history = []; self.fetched = set(s['url'] for s in sources)
         self.topics = self.revisions = self.researches = 0
         self.check_attempts = {}
+        self.factual_failures = set()
         self.repair_diagnostics = None
         self.out.mkdir(parents=True, exist_ok=True)
 
@@ -96,7 +111,10 @@ class Editor:
                 'existing_title_index': title_index(self.archive),
                 'topic': self.topic, 'draft': self.draft, 'review': self.review,
                 'feedback': self.feedback, 'history': [
-                    {k: record[k] for k in ('step', 'action', 'result') if k in record}
+                    {**{k: record[k] for k in ('step', 'action', 'result', 'reason') if k in record},
+                     'factual_issues': [issue for diagnostic in record.get('review_diagnostics', [])
+                                        if diagnostic.get('category') == 'factual_review'
+                                        for issue in diagnostic.get('issues', [])]}
                     for record in self.history],
                 'sources': [{**{k: v for k, v in s.items() if k != 'text'},
                              'excerpt': s.get('text', '')[:1000]} for s in self.sources],
@@ -105,6 +123,9 @@ class Editor:
                              'excerpt': ' '.join(p['text'] for p in a['paragraphs'])[:500]}
                             for a in self.archive],
                 'revisions_remaining': self.limits['max_revisions']-self.revisions,
+                'researches_remaining': self.limits['max_research_fetches']-self.researches,
+                'factual_failure_on_current_draft': self.signature() in self.factual_failures,
+                'evidence_repair_available': bool(self.repair_diagnostics),
                 'decisions_remaining': self.limits['max_decisions']-step,
                 'calls_used': len(self.model.report['calls']),
                 'run_call_limit': self.model.settings['limits']['run_calls'],
@@ -148,6 +169,7 @@ class Editor:
             self.topics += 1
             # Invalidate the previous candidate even when this choice is rejected.
             self.topic = self.draft = self.review = self.checked = None
+            self.repair_diagnostics = None
             match = match_title(decision['topic'], title_index(self.archive))
             if match:
                 raise DuplicateTopic(match)
@@ -170,6 +192,7 @@ class Editor:
                     self.feedback.append('Research failed for ' + url + ': ' + type(error).__name__)
                     continue
                 self.sources.append(source)
+                self.repair_diagnostics = None
                 if self.topic: self.topic['source_urls'].append(url)
             self.save('evidence.json', self.sources)
         elif action in ('draft', 'revise'):
@@ -179,7 +202,7 @@ class Editor:
                 if self.review is None: raise ValueError('Check the current draft before another revision')
                 if self.revisions >= self.limits['max_revisions']: raise ValueError('Revision limit reached')
                 self.revisions += 1
-            self.checked = None; self.review = None
+            self.checked = None; self.review = None; self.repair_diagnostics = None
             article = self.model.ask(WRITE_PROMPT, {'topic': self.topic, 'sources': self.selected(),
                 'previous_draft': self.draft, 'feedback': self.feedback,
                 'editor_instructions': decision.get('instructions', '')})
@@ -198,6 +221,8 @@ class Editor:
             self.checked = None
             self.validate(self.draft, self.selected(), self.archive)
             signature = self.signature()
+            if signature in self.factual_failures:
+                raise ValueError('Material factual review failed for unchanged draft and evidence; research relevant sources, revise or change topic instead of rechecking')
             attempts = self.check_attempts.get(signature, 0)
             if attempts >= 2:
                 return 'check-limit'
@@ -214,6 +239,8 @@ class Editor:
                 self.check(self.review, self.draft, self.selected())
             except ValueError as error:
                 diagnostics = getattr(error, 'diagnostics', [])
+                if any(d.get('category') == 'factual_review' for d in diagnostics):
+                    self.factual_failures.add(signature)
                 if (self.review.get('passed') is True and self.review.get('issues') == []
                         and diagnostics and all(d.get('category') in ('quote_match', 'citation')
                                                 for d in diagnostics)):

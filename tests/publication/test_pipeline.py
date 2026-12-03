@@ -119,7 +119,7 @@ class Gates(unittest.TestCase):
         self.assertEqual(self.simulate({'passed': False, 'issues': ['Unsupported claim'], 'claims': []})['status'], 'needs-human-input')
 
 class WorkflowPreflight(unittest.TestCase):
-    def preflight(self, pending='0', branch='', failure=False):
+    def preflight(self, pending='', branch='', failure=False, files='', record='{}'):
         workflow = (p.ROOT / '.github/workflows/moon-journal.yml').read_text()
         section = workflow.split('      - name: Check review queue and existing daily branch')[1].split('      - name: Generate reviewed proposal')[0]
         script = section.split('        run: |\n')[1]
@@ -128,15 +128,31 @@ class WorkflowPreflight(unittest.TestCase):
             folder = Path(d)
             gh = folder / 'gh'
             gh.write_text('#!/bin/sh\n' + ('exit 1\n' if failure else
-                'if test "$1" = pr; then echo "$TEST_PENDING"; else echo "$TEST_BRANCH"; fi\n'))
+                'case "$2" in list) printf "%s\\n" "$TEST_PENDING";; *"/files?"*) printf "%s\\n" "$TEST_FILES";; *"/pulls/"*) printf "%040d\\n" 1;; --method) printf "%s\\n" "$TEST_RECORD";; *) printf "%s\\n" "$TEST_BRANCH";; esac\n'))
             gh.chmod(0o755)
             output = folder / 'output'
             env = dict(os.environ, PATH=d + ':' + os.environ['PATH'], GITHUB_OUTPUT=str(output),
-                       GITHUB_REPOSITORY='test/repo', TEST_PENDING=pending, TEST_BRANCH=branch)
+                       GITHUB_REPOSITORY='test/repo', TEST_PENDING=pending, TEST_BRANCH=branch,
+                       TEST_FILES=files, TEST_RECORD=record, GITHUB_STEP_SUMMARY=str(folder/'summary'))
             result = subprocess.run(['bash', '-c', script], env=env, capture_output=True)
+            self.summary = (folder/'summary').read_text() if (folder/'summary').exists() else ''
             return result.returncode, output.read_text() if output.exists() else ''
     def test_pending_review_skips_spending(self):
         code, output = self.preflight(pending='1')
+        self.assertEqual(code, 0); self.assertIn('exists=true', output)
+        self.assertIn('PR #1', self.summary)
+    def test_editorial_escalation_does_not_block(self):
+        code, output = self.preflight(pending='29', files='publication/escalations/2026-11-25.json',
+            record=json.dumps({'status':'needs-human-input','article_proposed':False,'stop':None}))
+        self.assertEqual(code, 0); self.assertNotIn('exists=true', output)
+        self.assertIn('open editorial escalation PR #29', self.summary)
+    def test_safety_escalation_still_blocks(self):
+        code, output = self.preflight(pending='29', files='publication/escalations/2026-11-25.json',
+            record=json.dumps({'status':'needs-human-input','article_proposed':False,'stop':{'code':'ledger-consistency'}}))
+        self.assertEqual(code, 0); self.assertIn('exists=true', output)
+        self.assertIn('safety stop', self.summary)
+    def test_unknown_escalation_fails_closed(self):
+        code, output = self.preflight(pending='29', files='publication/escalations/2026-11-25.json')
         self.assertEqual(code, 0); self.assertIn('exists=true', output)
     def test_authentication_failure_stops_workflow(self):
         code, output = self.preflight(failure=True)

@@ -38,11 +38,24 @@ jobs:
           echo "date=$DAY" >> "$GITHUB_OUTPUT"
           BRANCH="codex/moon-journal-$DAY"
           # A failed API read must stop the run, not be treated as an empty queue.
-          PENDING=$(gh pr list --limit 1000 --state open --json headRefName --jq '[.[] | select(.headRefName | startswith("codex/moon-journal-"))] | length')
-          if test "$PENDING" -gt 0; then
+          PENDING=$(gh pr list --limit 1000 --state open --json number,headRefName --jq '.[] | select(.headRefName | startswith("codex/moon-journal-")) | .number')
+          for NUMBER in $PENDING; do
+            [[ "$NUMBER" =~ ^[0-9]+$ ]] || exit 1
+            FILES=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$NUMBER/files?per_page=100" --jq '.[].filename')
+            REASON='article awaiting editorial approval or unrecognized proposal'
+            if [[ "$FILES" =~ ^publication/escalations/[0-9]{4}-[0-9]{2}-[0-9]{2}\.json$ ]]; then
+              HEAD=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMBER" --jq '.head.sha')
+              [[ "$HEAD" =~ ^[0-9a-f]{40}$ ]] || exit 1
+              RECORD=$(gh api --method GET "repos/$GITHUB_REPOSITORY/contents/$FILES" -f "ref=$HEAD" -H 'Accept: application/vnd.github.raw+json')
+              if printf '%s' "$RECORD" | python -c 'import json,sys; r=json.load(sys.stdin); sys.exit(not (r.get("status") == "needs-human-input" and r.get("article_proposed") is False and "stop" in r and r["stop"] is None))'; then
+                echo "Status: open editorial escalation PR #$NUMBER — no article proposed; daily generation may continue." | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
+                continue
+              fi
+              REASON='safety stop or unrecognized escalation requires resolution'
+            fi
             echo 'exists=true' >> "$GITHUB_OUTPUT"
-            echo 'Status: skipped — an article is awaiting review; no paid generation.' | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
-          fi
+            echo "Status: skipped — PR #$NUMBER: $REASON; no paid generation." | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
+          done
           FOUND=$(gh api --paginate "repos/$GITHUB_REPOSITORY/branches?per_page=100" --jq ".[ ] | select(.name == \"$BRANCH\") | .name")
           if test -n "$FOUND"; then
             echo 'exists=true' >> "$GITHUB_OUTPUT"
@@ -111,7 +124,7 @@ jobs:
           cat > /tmp/moon-pr.md <<'EOF'
           Moon Journal editor result. Human editorial approval is required; do not enable auto-merge.
 
-          If this PR contains publication/escalations/, the editor needs human input and no article was proposed for publication. Read its question, decision history and review issues. Merging an escalation record does not publish an article. Resolve the question or update the reviewed configuration, then close this PR before the next daily attempt. PR comments are not automatically ingested by the editor.
+          If this PR contains publication/escalations/, the editor needs human input and no article was proposed for publication. Read its question, decision history and review issues. Merging an escalation record does not publish an article. Resolve the question or update the reviewed configuration, then close this PR. Ordinary editorial escalations do not block later daily proposals; safety stops and unrecognized records still block generation. PR comments are not automatically ingested by the editor.
 
           For article proposals, inspect editorial_notes in the article JSON for unresolved style suggestions. These are advisory; a fresh factual check is still required. Read every paragraph against its linked sources. Check originality, topic overlap, dates and uncertainty. The fact checker is a model and can miss errors. Download the workflow artifact for source snapshots, exact evidence quotes, preview and API usage. Merge only after editorial and deployment approval. Merging publishes through the existing GitHub Pages configuration; this workflow never merges or deploys.
           EOF

@@ -29,6 +29,9 @@ SOURCES = [
     'https://science.nasa.gov/moon/eclipses/',
     'https://science.nasa.gov/moon/moon-water-and-ices/',
     'https://science.nasa.gov/solar-system/moon/meteoroid-strikes-eject-precious-water-from-moon/',
+    'https://science.nasa.gov/moon/lunar-craters/',
+    'https://science.nasa.gov/moon/lunar-craters/why-study-craters/',
+    'https://science.nasa.gov/earth/earth-observatory/fresh-craters-on-the-moon-and-earth-39769/',
 ]
 
 
