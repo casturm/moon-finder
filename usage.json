@@ -5884,7 +5884,28 @@
       "input_bound": 24761,
       "output_bound": 8000,
       "reserved_usd": "0.007095125",
-      "state": "reserved"
+      "state": "settled",
+      "usage": {
+        "input_tokens": 5664,
+        "input_tokens_details": {
+          "cache_write_tokens": 5661,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 5661
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 67,
+        "output_tokens_details": {
+          "reasoning_tokens": 25
+        },
+        "total_tokens": 5731
+      },
+      "cost_usd": "0.000741425",
+      "response_id": "resp_0f85d5b973819fd8016b110b17fdfc87d0b5e4861a8647ba00",
+      "response_model": "gpt-6-luna",
+      "response_status": "completed",
+      "incomplete_details": null
     }
   ]
 }
