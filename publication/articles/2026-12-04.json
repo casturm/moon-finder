@@ -1,0 +1,35 @@
+{
+  "title": "How Meteoroid Impacts Set Lunar Water in Motion",
+  "slug": "meteoroid-impacts-release-lunar-water",
+  "category": "science",
+  "paragraphs": [
+    {
+      "text": "The Moon has an extremely thin exosphere\u2014a faint envelope of gas, not a substantial atmosphere. NASA\u2019s LADEE spacecraft detected short-lived bursts of water vapor in this exosphere during meteoroid showers. The impacts did not make the water: researchers concluded that more water was released than the incoming meteoroids contained, so at least some came from the Moon itself.",
+      "sources": [
+        "https://science.nasa.gov/solar-system/moon/meteoroid-strikes-eject-precious-water-from-moon/"
+      ]
+    },
+    {
+      "text": "The process starts below the surface. The upper lunar soil is described as bone-dry, with a hydrated layer beneath it where water molecules likely cling to grains of soil and rock. An impactor large enough to reach that layer sends a shock wave through the soil, freeing some molecules as vapor. In the study reported by NASA, impacts needed to penetrate at least 8 centimeters; because the surface material is fluffy, an impactor about 5 millimeters across could do so. Each impact can eject a small puff from the surrounding area.",
+      "sources": [
+        "https://science.nasa.gov/solar-system/moon/meteoroid-strikes-eject-precious-water-from-moon/"
+      ]
+    },
+    {
+      "text": "Once released, the vapor spreads through the exosphere. The researchers estimated that about two-thirds escapes into space, while roughly one-third returns to the lunar surface. Some returning vapor can encounter the permanently shadowed floors of polar craters, where temperatures are low enough for water and other volatiles to remain stable for very long periods\u2014perhaps billions of years. Impacts can therefore move water both into and out of these cold traps.",
+      "sources": [
+        "https://science.nasa.gov/solar-system/moon/meteoroid-strikes-eject-precious-water-from-moon/",
+        "https://science.nasa.gov/moon/moon-water-and-ices/"
+      ]
+    },
+    {
+      "text": "This transport is not the same as producing water or making it easy to collect. The impact study estimated the hydrated layer\u2019s water concentration at about 200 to 500 parts per million, and noted that processing more than a metric ton of lunar soil would be needed to collect 16 ounces of water. The measurements instead reveal a natural cycle: impacts can liberate existing lunar water, send some away, and redistribute some across the surface.",
+      "sources": [
+        "https://science.nasa.gov/solar-system/moon/meteoroid-strikes-eject-precious-water-from-moon/"
+      ]
+    }
+  ],
+  "date": "2026-12-04",
+  "topic": "How meteoroid impacts can release water from the Moon",
+  "editorial_notes": []
+}
