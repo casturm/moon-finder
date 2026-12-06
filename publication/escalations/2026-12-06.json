@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-06",
+  "status": "needs-human-input",
+  "question": "Spending safety control stopped editing: Ledger returned a version superseded by an acknowledged write; verify current ledger history before rerunning. Do not reconcile from this stale read.",
+  "topic": {
+    "topic": "How Scientists Spot Fresh Impact Craters on the Moon",
+    "angle": "Explain how spacecraft images can reveal newly formed lunar craters and ejecta, and why comparing observations over time matters. Keep the focus on detecting recent impacts rather than the Moon\u2019s long-term crater record or impacts releasing water.",
+    "source_urls": [
+      "https://science.nasa.gov/earth/earth-observatory/fresh-craters-on-the-moon-and-earth-39769/"
+    ]
+  },
+  "feedback": [],
+  "review_issues": [],
+  "decisions": [
+    {
+      "step": 1,
+      "action": "choose_topic",
+      "reason": "This is a distinct evergreen topic not covered in the title index, and the already retrieved NASA Moon facts page is a relevant starting source.",
+      "result": "completed"
+    },
+    {
+      "step": 2,
+      "action": "research",
+      "reason": "The current formation topic lacks directly relevant evidence in the retrieved sources. This catalog source may support a distinct article about identifying recent lunar impacts, without repeating the existing crater-history article.",
+      "result": "completed"
+    },
+    {
+      "step": 3,
+      "action": "choose_topic",
+      "reason": "The current giant-impact topic lacks directly relevant evidence in the retrieved sources. A focused article on detecting fresh lunar impacts is distinct from the existing crater-history and lunar-water articles, and has a relevant NASA source already retrieved.",
+      "result": "completed"
+    },
+    {
+      "step": 4,
+      "action": "draft",
+      "reason": "The focused topic is distinct from the existing articles, and the retrieved NASA source is directly relevant to detecting fresh lunar craters."
+    }
+  ],
+  "article_proposed": false,
+  "draft_available": false,
+  "factual_review_complete": false,
+  "reviewer_factual_verdict_passed": false,
+  "evidence_validation_passed": false,
+  "stop": {
+    "code": "ledger-consistency",
+    "observed_file_sha": "9c8d8b9aa59b5022a6ca3a9be443906fd5919944",
+    "acknowledged_write": {
+      "file_sha": "9be9257f361b04fe91def14550ebbbb8860cee74",
+      "commit_sha": "e588e553986b90fa840816ca38e439086696ccf2",
+      "started": "2026-12-06T21:57:30.440159+00:00",
+      "method": "PUT",
+      "path": "/repos/casturm/moon-finder/contents/usage.json",
+      "status": 200,
+      "request_id": "901C:127D91:D763F6:15D1141:6B15DA4A",
+      "etag": "\"8b78cd99c886eea9be40e1b64e83c3a362b71457b27691b4df3dd6518e16b34c\"",
+      "server_date": "Sun, 06 Dec 2026 21:57:31 GMT"
+    }
+  },
+  "next_action": "Compare ledger-diagnostics.jsonl with current usage.json and immutable ledger commits before rerunning. Do not reconcile solely because of a stale read. The saved draft is not approved for publication by this run."
+}
