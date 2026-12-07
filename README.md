@@ -1,6 +1,15 @@
 # Moon Finder
 
-A static browser app showing lunar phases and the Moon's direction from your current location.
+Moon Finder is a web app for finding the Moon and exploring how it looks over time. See its phase and direction from your location, step through dates, or use your phone’s compass to see where to look.
+
+The project is also an experiment in agentic coding and agentic content generation. AI agents help build and test the app and research and draft sourced stories about the Moon for Moon Journal. A person reviews the stories before publication.
+
+- [Open the Moon Finder web app](https://casturm.github.io/moon-finder/)
+- [Read Moon Journal](https://casturm.github.io/moon-finder/journal/)
+
+Moon Finder is a work in progress. The current development focus is a native iOS app.
+
+## Run the web app locally
 
 Serve this directory with a static HTTP server (`python3 -m http.server 8000`) and open localhost. Deployed location and compass require HTTPS. SunCalc 1.9.0 and magnetic declination load from pinned CDNs; internet access is required.
 
