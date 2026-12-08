@@ -7106,6 +7106,25 @@
       "response_model": "gpt-6-luna",
       "response_status": "completed",
       "incomplete_details": null
+    },
+    {
+      "id": "402658cc-88e5-4f00-9329-8e1683a1b90b",
+      "run_id": "47960495406-1",
+      "time": "2026-12-08T01:13:43.894928+00:00",
+      "stage": "Write or revise a factual 250\u2013650 word lunar article in original language",
+      "model": "gpt-6-luna",
+      "rates": {
+        "input": "0.10",
+        "cached_input": "0.01",
+        "output": "0.50",
+        "reservation_input": "0.125",
+        "cache_write": "0.125"
+      },
+      "pricing_checked": "2026-10-18",
+      "input_bound": 28600,
+      "output_bound": 8000,
+      "reserved_usd": "0.007575",
+      "state": "reserved"
     }
   ]
 }
