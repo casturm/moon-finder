@@ -1,0 +1,213 @@
+{
+  "date": "2026-12-08",
+  "status": "needs-human-input",
+  "question": "Check limit reached for unchanged draft and evidence; review the saved diagnostics.",
+  "topic": {
+    "topic": "How Scientists Spot Fresh Craters on the Moon",
+    "angle": "Explain how before-and-after lunar images can reveal newly formed craters and what those observations tell researchers about ongoing impacts. Keep the focus on detection of recent changes, not crater-counting for lunar history or impacts releasing water.",
+    "source_urls": [
+      "https://science.nasa.gov/earth/earth-observatory/fresh-craters-on-the-moon-and-earth-39769/",
+      "https://science.nasa.gov/moon/facts/",
+      "https://science.nasa.gov/moon/lunar-craters/",
+      "https://science.nasa.gov/moon/lunar-craters/why-study-craters/"
+    ]
+  },
+  "feedback": [
+    "{\"claim_index\": 11, \"paragraph\": 3, \"claim\": \"Fresh craters provide evidence of ongoing collisions and indicate debris hazards that long-lived lunar equipment may need to withstand.\", \"source_url\": \"https://science.nasa.gov/moon/lunar-craters/why-study-craters/\", \"expected_quote\": \"Scientists analyzing before and after pictures taken by NASA\u2019s Lunar Reconnaissance Orbiter found new craters forming on the Moon at a rate 33 percent higher than expected. This means that any equipment placed on the Moon for a long time \u2005 like a lunar base \u2005 would have to be able to withstand damage caused when nearby impacts spray debris that can move as fast as 1,600 feet per second (500 meters per second).\", \"category\": \"quote_match\", \"message\": \"Fact checker evidence quote not found\", \"source_passage\": \"Scientists analyzing before and after pictures taken by NASA\u2019s Lunar Reconnaissance Orbiter found new craters forming on the Moon at a rate 33 percent higher than expected.\", \"passage_is_diagnostic_only\": true, \"repair\": \"Recheck the unchanged draft and copy a contiguous quote from this source; do not rewrite the article solely for a quote mismatch.\"}"
+  ],
+  "review_issues": [],
+  "decisions": [
+    {
+      "step": 1,
+      "action": "choose_topic",
+      "reason": "A distinct, well-supported explanation grounded in retrieved NASA sources; the archive mentions phases but does not focus on their geometry or the shadow misconception.",
+      "result": "completed"
+    },
+    {
+      "step": 2,
+      "action": "draft",
+      "reason": "The selected topic is distinct from the archive and has retrieved NASA sources supporting its central explanation.",
+      "result": "completed"
+    },
+    {
+      "step": 3,
+      "action": "check",
+      "reason": "The draft is complete and cites retrieved NASA sources; an independent factual review is needed before submission.",
+      "review_diagnostics": [
+        {
+          "category": "factual_review",
+          "message": "Fact check failed",
+          "passed": false,
+          "issues": [
+            "The draft substantially overlaps the archived article \u201cWhy Don\u2019t Eclipses Happen Every Month?\u201d: both explain that the Moon\u2019s phases arise from seeing different portions of its sunlit half, give the 29.5-day phase cycle, and connect the Moon\u2019s roughly 5-degree orbital tilt with why eclipses are not monthly. The archive excerpt states: \u201cThe Moon\u2019s phases track its changing position as it orbits Earth. The Sun always illuminates half the Moon, but as the Moon moves around Earth, we see different portions of that sunlit half. The phase cycle\u2014from one new Moon to the next\u2014takes about 29.5 days.\u201d It also says the orbit \u201cis tilted about 5 degrees rela\u201d (excerpt ends there)."
+          ]
+        }
+      ],
+      "result": "needs-work",
+      "feedback": [
+        "{\"category\": \"factual_review\", \"message\": \"Fact check failed\", \"passed\": false, \"issues\": [\"The draft substantially overlaps the archived article \u201cWhy Don\u2019t Eclipses Happen Every Month?\u201d: both explain that the Moon\u2019s phases arise from seeing different portions of its sunlit half, give the 29.5-day phase cycle, and connect the Moon\u2019s roughly 5-degree orbital tilt with why eclipses are not monthly. The archive excerpt states: \u201cThe Moon\u2019s phases track its changing position as it orbits Earth. The Sun always illuminates half the Moon, but as the Moon moves around Earth, we see different portions of that sunlit half. The phase cycle\u2014from one new Moon to the next\u2014takes about 29.5 days.\u201d It also says the orbit \u201cis tilted about 5 degrees rela\u201d (excerpt ends there).\"]}",
+        "The draft substantially overlaps the archived article \u201cWhy Don\u2019t Eclipses Happen Every Month?\u201d: both explain that the Moon\u2019s phases arise from seeing different portions of its sunlit half, give the 29.5-day phase cycle, and connect the Moon\u2019s roughly 5-degree orbital tilt with why eclipses are not monthly. The archive excerpt states: \u201cThe Moon\u2019s phases track its changing position as it orbits Earth. The Sun always illuminates half the Moon, but as the Moon moves around Earth, we see different portions of that sunlit half. The phase cycle\u2014from one new Moon to the next\u2014takes about 29.5 days.\u201d It also says the orbit \u201cis tilted about 5 degrees rela\u201d (excerpt ends there)."
+      ]
+    },
+    {
+      "step": 4,
+      "action": "research",
+      "reason": "The current topic was rejected for substantial overlap with an archived eclipse article. I\u2019m investigating a distinct angle on identifying recent lunar impacts before choosing a replacement topic.",
+      "result": "completed"
+    },
+    {
+      "step": 5,
+      "action": "choose_topic",
+      "reason": "The rejected phases draft substantially duplicates an archived eclipse article. A genuinely different angle is how researchers identify recent lunar impacts by comparing orbital images, distinct from the archive\u2019s focus on crater history and impact-released water.",
+      "result": "completed"
+    },
+    {
+      "step": 6,
+      "action": "draft",
+      "reason": "The replacement topic is distinct from the archive and has retrieved NASA sources on fresh lunar craters. Draft an article focused on how before-and-after images identify recent impacts and what those observations reveal, avoiding crater-counting and lunar water.",
+      "result": "completed"
+    },
+    {
+      "step": 7,
+      "action": "check",
+      "reason": "The fresh-crater draft is complete and cites retrieved NASA sources; it needs an independent factual and editorial review before submission.",
+      "review_diagnostics": [
+        {
+          "category": "factual_review",
+          "message": "Fact check failed",
+          "passed": false,
+          "issues": [
+            "Paragraph 1 presents temporal before-and-after image comparison as a method for detecting new impacts, and states that observers must match the same ground area while accounting for lighting or viewpoint. The supplied NASA article compares a lunar crater image with an Earth crater image; it does not describe a before-and-after comparison or this identification procedure. These are material, unsupported methodological claims.",
+            "Paragraphs 2 and 4 rely on repeat-image comparisons to establish when impacts occurred and distinguish newly detected impacts from the older crater record, but the supplied sources do not document or explain this method. The NASA article provides a single lunar crater image and a separate Earth image, not repeat observations of one lunar location. Support these methodological claims with an appropriate source, qualify them, or remove them."
+          ]
+        },
+        {
+          "claim_index": 11,
+          "paragraph": 3,
+          "claim": "Repeat images and surface clues help distinguish a newly detected impact from the older lunar crater record.",
+          "source_url": "https://science.nasa.gov/earth/earth-observatory/fresh-craters-on-the-moon-and-earth-39769/",
+          "expected_quote": "The craters themselves, which have been preserved for billions of years, provide an impact history for the Moon and other bodies in the inner solar system.",
+          "category": "quote_match",
+          "message": "Fact checker evidence quote not found",
+          "source_passage": "Impacts have shaped the Earth and Moon since early in the history of the solar system.",
+          "passage_is_diagnostic_only": true,
+          "repair": "Recheck the unchanged draft and copy a contiguous quote from this source; do not rewrite the article solely for a quote mismatch."
+        },
+        {
+          "claim_index": 12,
+          "paragraph": 3,
+          "claim": "Lunar craters can remain preserved for billions of years.",
+          "source_url": "https://science.nasa.gov/earth/earth-observatory/fresh-craters-on-the-moon-and-earth-39769/",
+          "expected_quote": "The craters themselves, which have been preserved for billions of years, provide an impact history for the Moon and other bodies in the inner solar system.",
+          "category": "quote_match",
+          "message": "Fact checker evidence quote not found",
+          "source_passage": "Impacts have shaped the Earth and Moon since early in the history of the solar system.",
+          "passage_is_diagnostic_only": true,
+          "repair": "Recheck the unchanged draft and copy a contiguous quote from this source; do not rewrite the article solely for a quote mismatch."
+        }
+      ],
+      "result": "needs-work",
+      "feedback": [
+        "{\"category\": \"factual_review\", \"message\": \"Fact check failed\", \"passed\": false, \"issues\": [\"Paragraph 1 presents temporal before-and-after image comparison as a method for detecting new impacts, and states that observers must match the same ground area while accounting for lighting or viewpoint. The supplied NASA article compares a lunar crater image with an Earth crater image; it does not describe a before-and-after comparison or this identification procedure. These are material, unsupported methodological claims.\", \"Paragraphs 2 and 4 rely on repeat-image comparisons to establish when impacts occurred and distinguish newly detected impacts from the older crater record, but the supplied sources do not document or explain this method. The NASA article provides a single lunar crater image and a separate Earth image, not repeat observations of one lunar location. Support these methodological claims with an appropriate source, qualify them, or remove them.\"]}",
+        "{\"claim_index\": 11, \"paragraph\": 3, \"claim\": \"Repeat images and surface clues help distinguish a newly detected impact from the older lunar crater record.\", \"source_url\": \"https://science.nasa.gov/earth/earth-observatory/fresh-craters-on-the-moon-and-earth-39769/\", \"expected_quote\": \"The craters themselves, which have been preserved for billions of years, provide an impact history for the Moon and other bodies in the inner solar system.\", \"category\": \"quote_match\", \"message\": \"Fact checker evidence quote not found\", \"source_passage\": \"Impacts have shaped the Earth and Moon since early in the history of the solar system.\", \"passage_is_diagnostic_only\": true, \"repair\": \"Recheck the unchanged draft and copy a contiguous quote from this source; do not rewrite the article solely for a quote mismatch.\"}",
+        "{\"claim_index\": 12, \"paragraph\": 3, \"claim\": \"Lunar craters can remain preserved for billions of years.\", \"source_url\": \"https://science.nasa.gov/earth/earth-observatory/fresh-craters-on-the-moon-and-earth-39769/\", \"expected_quote\": \"The craters themselves, which have been preserved for billions of years, provide an impact history for the Moon and other bodies in the inner solar system.\", \"category\": \"quote_match\", \"message\": \"Fact checker evidence quote not found\", \"source_passage\": \"Impacts have shaped the Earth and Moon since early in the history of the solar system.\", \"passage_is_diagnostic_only\": true, \"repair\": \"Recheck the unchanged draft and copy a contiguous quote from this source; do not rewrite the article solely for a quote mismatch.\"}",
+        "Paragraph 1 presents temporal before-and-after image comparison as a method for detecting new impacts, and states that observers must match the same ground area while accounting for lighting or viewpoint. The supplied NASA article compares a lunar crater image with an Earth crater image; it does not describe a before-and-after comparison or this identification procedure. These are material, unsupported methodological claims.",
+        "Paragraphs 2 and 4 rely on repeat-image comparisons to establish when impacts occurred and distinguish newly detected impacts from the older crater record, but the supplied sources do not document or explain this method. The NASA article provides a single lunar crater image and a separate Earth image, not repeat observations of one lunar location. Support these methodological claims with an appropriate source, qualify them, or remove them."
+      ]
+    },
+    {
+      "step": 8,
+      "action": "research",
+      "reason": "The factual review found the draft\u2019s central image-monitoring method unsupported by the retrieved sources. These remaining NASA sources are directly relevant to lunar craters and may support that method; research before revising.",
+      "result": "completed"
+    },
+    {
+      "step": 9,
+      "action": "revise",
+      "reason": "The only remaining catalog sources concern lunar water, not crater-detection methods, and research is exhausted. Narrow the article to NASA-supported visual clues for relative crater freshness rather than claiming a before-and-after detection procedure.",
+      "result": "completed"
+    },
+    {
+      "step": 10,
+      "action": "check",
+      "reason": "The unsupported before-and-after method was removed in the revision; independently verify the revised draft\u2019s claims before submission.",
+      "review_diagnostics": [
+        {
+          "claim_index": 2,
+          "paragraph": 0,
+          "claim": "Collisions continue today, so researchers can study both long-preserved craters and newer changes.",
+          "source_url": "https://science.nasa.gov/moon/lunar-craters/why-study-craters/",
+          "expected_quote": "Collisions continue even today, with solar system bodies periodically pummeled by these leftovers.",
+          "category": "citation",
+          "message": "Review source is not cited in this paragraph"
+        },
+        {
+          "claim_index": 10,
+          "paragraph": 3,
+          "claim": "Material from nearby impacts can travel at speeds up to 1,600 feet (500 meters) per second.",
+          "source_url": "https://science.nasa.gov/moon/lunar-craters/why-study-craters/",
+          "expected_quote": "This means that any equipment placed on the Moon for a long time \u2014 like a lunar base \u2014 would have to be able to withstand damage caused when nearby impacts spray debris that can move as fast as 1,600 feet per second (500 meters per second).",
+          "category": "quote_match",
+          "message": "Fact checker evidence quote not found",
+          "source_passage": "This means that any equipment placed on the Moon for a long time \u2015 like a lunar base \u2015 would have to be able to withstand damage caused when nearby impacts spray debris that can move as fast as 1,600 feet per second (500 meters per second).",
+          "passage_is_diagnostic_only": true,
+          "repair": "Recheck the unchanged draft and copy a contiguous quote from this source; do not rewrite the article solely for a quote mismatch."
+        },
+        {
+          "claim_index": 11,
+          "paragraph": 3,
+          "claim": "Fresh craters provide evidence of ongoing collisions and indicate debris hazards that long-lived lunar equipment may need to withstand.",
+          "source_url": "https://science.nasa.gov/moon/lunar-craters/why-study-craters/",
+          "expected_quote": "This means that any equipment placed on the Moon for a long time \u2014 like a lunar base \u2014 would have to be able to withstand damage caused when nearby impacts spray debris that can move as fast as 1,600 feet per second (500 meters per second).",
+          "category": "quote_match",
+          "message": "Fact checker evidence quote not found",
+          "source_passage": "This means that any equipment placed on the Moon for a long time \u2015 like a lunar base \u2015 would have to be able to withstand damage caused when nearby impacts spray debris that can move as fast as 1,600 feet per second (500 meters per second).",
+          "passage_is_diagnostic_only": true,
+          "repair": "Recheck the unchanged draft and copy a contiguous quote from this source; do not rewrite the article solely for a quote mismatch."
+        }
+      ],
+      "result": "needs-work",
+      "feedback": [
+        "{\"claim_index\": 2, \"paragraph\": 0, \"claim\": \"Collisions continue today, so researchers can study both long-preserved craters and newer changes.\", \"source_url\": \"https://science.nasa.gov/moon/lunar-craters/why-study-craters/\", \"expected_quote\": \"Collisions continue even today, with solar system bodies periodically pummeled by these leftovers.\", \"category\": \"citation\", \"message\": \"Review source is not cited in this paragraph\"}",
+        "{\"claim_index\": 10, \"paragraph\": 3, \"claim\": \"Material from nearby impacts can travel at speeds up to 1,600 feet (500 meters) per second.\", \"source_url\": \"https://science.nasa.gov/moon/lunar-craters/why-study-craters/\", \"expected_quote\": \"This means that any equipment placed on the Moon for a long time \u2014 like a lunar base \u2014 would have to be able to withstand damage caused when nearby impacts spray debris that can move as fast as 1,600 feet per second (500 meters per second).\", \"category\": \"quote_match\", \"message\": \"Fact checker evidence quote not found\", \"source_passage\": \"This means that any equipment placed on the Moon for a long time \u2015 like a lunar base \u2015 would have to be able to withstand damage caused when nearby impacts spray debris that can move as fast as 1,600 feet per second (500 meters per second).\", \"passage_is_diagnostic_only\": true, \"repair\": \"Recheck the unchanged draft and copy a contiguous quote from this source; do not rewrite the article solely for a quote mismatch.\"}",
+        "{\"claim_index\": 11, \"paragraph\": 3, \"claim\": \"Fresh craters provide evidence of ongoing collisions and indicate debris hazards that long-lived lunar equipment may need to withstand.\", \"source_url\": \"https://science.nasa.gov/moon/lunar-craters/why-study-craters/\", \"expected_quote\": \"This means that any equipment placed on the Moon for a long time \u2014 like a lunar base \u2014 would have to be able to withstand damage caused when nearby impacts spray debris that can move as fast as 1,600 feet per second (500 meters per second).\", \"category\": \"quote_match\", \"message\": \"Fact checker evidence quote not found\", \"source_passage\": \"This means that any equipment placed on the Moon for a long time \u2015 like a lunar base \u2015 would have to be able to withstand damage caused when nearby impacts spray debris that can move as fast as 1,600 feet per second (500 meters per second).\", \"passage_is_diagnostic_only\": true, \"repair\": \"Recheck the unchanged draft and copy a contiguous quote from this source; do not rewrite the article solely for a quote mismatch.\"}"
+      ]
+    },
+    {
+      "step": 11,
+      "action": "check",
+      "reason": "The factual review passed, and the remaining feedback concerns source attribution and quote matching. Recheck the unchanged current draft to repair those citations before submission.",
+      "review_diagnostics": [
+        {
+          "claim_index": 11,
+          "paragraph": 3,
+          "claim": "Fresh craters provide evidence of ongoing collisions and indicate debris hazards that long-lived lunar equipment may need to withstand.",
+          "source_url": "https://science.nasa.gov/moon/lunar-craters/why-study-craters/",
+          "expected_quote": "Scientists analyzing before and after pictures taken by NASA\u2019s Lunar Reconnaissance Orbiter found new craters forming on the Moon at a rate 33 percent higher than expected. This means that any equipment placed on the Moon for a long time \u2005 like a lunar base \u2005 would have to be able to withstand damage caused when nearby impacts spray debris that can move as fast as 1,600 feet per second (500 meters per second).",
+          "category": "quote_match",
+          "message": "Fact checker evidence quote not found",
+          "source_passage": "Scientists analyzing before and after pictures taken by NASA\u2019s Lunar Reconnaissance Orbiter found new craters forming on the Moon at a rate 33 percent higher than expected.",
+          "passage_is_diagnostic_only": true,
+          "repair": "Recheck the unchanged draft and copy a contiguous quote from this source; do not rewrite the article solely for a quote mismatch."
+        }
+      ],
+      "result": "needs-work",
+      "feedback": [
+        "{\"claim_index\": 11, \"paragraph\": 3, \"claim\": \"Fresh craters provide evidence of ongoing collisions and indicate debris hazards that long-lived lunar equipment may need to withstand.\", \"source_url\": \"https://science.nasa.gov/moon/lunar-craters/why-study-craters/\", \"expected_quote\": \"Scientists analyzing before and after pictures taken by NASA\u2019s Lunar Reconnaissance Orbiter found new craters forming on the Moon at a rate 33 percent higher than expected. This means that any equipment placed on the Moon for a long time \u2005 like a lunar base \u2005 would have to be able to withstand damage caused when nearby impacts spray debris that can move as fast as 1,600 feet per second (500 meters per second).\", \"category\": \"quote_match\", \"message\": \"Fact checker evidence quote not found\", \"source_passage\": \"Scientists analyzing before and after pictures taken by NASA\u2019s Lunar Reconnaissance Orbiter found new craters forming on the Moon at a rate 33 percent higher than expected.\", \"passage_is_diagnostic_only\": true, \"repair\": \"Recheck the unchanged draft and copy a contiguous quote from this source; do not rewrite the article solely for a quote mismatch.\"}"
+      ]
+    },
+    {
+      "step": 12,
+      "action": "check",
+      "reason": "The latest factual verdict passed; the remaining feedback is a quote-match diagnostic, so recheck the unchanged draft to repair citation quotations.",
+      "result": "needs-human-input"
+    }
+  ],
+  "article_proposed": false,
+  "draft_available": true,
+  "factual_review_complete": false,
+  "reviewer_factual_verdict_passed": true,
+  "evidence_validation_passed": false,
+  "stop": null,
+  "next_action": "Resolve the editorial question before a new proposal run. The saved draft is not approved for publication by this run."
+}
