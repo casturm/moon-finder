@@ -42,7 +42,7 @@ class EditorTests(unittest.TestCase):
         bad = copy.deepcopy(REVIEW)
         bad['claims'][0]['evidence_quote'] = 'The Moon does not travel around Earth.'
         repair = {'repairs': [{'claim_index': 0, 'supported': True, 'reason': 'The source supports the claim.',
-                               'source_url': URL, 'evidence_quote': SOURCE['text']}]}
+                               'source_url': URL, 'first_passage': 0, 'last_passage': 0}]}
         e = self.make([TOPIC, {'action': 'draft'}, ARTICLE, {'action': 'check'}, bad,
                        {'action': 'check'}, repair, {'action': 'submit'}])
         self.assertIsNotNone(e.run())
@@ -57,6 +57,23 @@ class EditorTests(unittest.TestCase):
         self.assertEqual(json.loads((e.out/'review-03.json').read_text()), bad)
         self.assertEqual(json.loads((e.out/'review-04.json').read_text()), REVIEW)
 
+    def test_pr35_repair_copies_original_dash_and_whitespace(self):
+        passage = ('Equipment on the Moon ― like a lunar base ― must withstand impact debris.\n'
+                   'Debris can move as fast as 500 meters per second.')
+        review = copy.deepcopy(REVIEW)
+        review['claims'][0].update(claim='Impact debris is a hazard to lunar equipment.',
+                                   evidence_quote=passage.replace('―', '—'))
+        repair = {'repairs': [{'claim_index': 0, 'supported': True, 'reason': 'The source describes the hazard.',
+                               'source_url': URL, 'first_passage': 1, 'last_passage': 2}]}
+        e = self.make([TOPIC, {'action': 'draft'}, ARTICLE, {'action': 'check'}, review,
+                       {'action': 'check'}, repair, {'action': 'submit'}])
+        e.sources[0] = dict(SOURCE, text=SOURCE['text'] + ' ' + passage)
+
+        self.assertIsNotNone(e.run())
+        self.assertEqual(e.history[2]['review_diagnostics'][0]['category'], 'quote_match')
+        self.assertEqual(e.review['claims'][0]['evidence_quote'], passage)
+        self.assertEqual(e.revisions, 0)
+
     def test_pr24_targeted_repair_rejects_unsupported_inference(self):
         bad = copy.deepcopy(REVIEW)
         bad['claims'][0].update(claim='The exosphere protects the Moon from impacts.',
@@ -68,14 +85,16 @@ class EditorTests(unittest.TestCase):
         self.assertIsNone(e.run())
         self.assertIn('Unsupported claim', e.history[3]['feedback'][-1])
 
-    def test_pr24_bad_repair_quote_still_blocks_and_retry_is_bounded(self):
+    def test_noncontiguous_repair_still_blocks_and_retry_is_bounded(self):
         bad = copy.deepcopy(REVIEW)
         bad['claims'][0]['evidence_quote'] = 'LADEE detects these water molecules as they enter the tenuous lunar atmosphere.'
         repair = {'repairs': [{'claim_index': 0, 'supported': True, 'reason': 'Supported',
-                               'source_url': URL, 'evidence_quote': 'The Moon does not travel around Earth.'}]}
+                               'source_url': URL, 'first_passage': [0, 2], 'last_passage': 2}]}
         e = self.make([TOPIC, {'action':'draft'}, ARTICLE, {'action':'check'}, bad,
                        {'action':'check'}, repair, {'action':'check'}])
+        e.sources[0] = dict(SOURCE, text=SOURCE['text'] + ' The Moon rotates. The orbit is elliptical.')
         self.assertIsNone(e.run())
+        self.assertIn('one contiguous passage range', e.history[3]['feedback'][0])
         self.assertIn('Check limit reached', json.loads((e.out/'escalation.json').read_text())['question'])
         self.assertEqual(len(e.model.inputs), 8)
 
@@ -87,7 +106,7 @@ class EditorTests(unittest.TestCase):
             evidence_quote='In October 2020, SOFIA confirmed water on the sunlit Moon. '
                            'SOFIA detected water molecules in Clavius Crater.', source_url=SOURCES[5])
         repaired = {'repairs': [{'claim_index': 0, 'supported': True, 'reason': 'The source supports the paraphrase.',
-            'source_url': URL, 'evidence_quote': source_text}]}
+            'source_url': URL, 'first_passage': 0, 'last_passage': 1}]}
         e = self.make([])
         e.sources[0] = dict(SOURCE, text=source_text)
         article = copy.deepcopy(ARTICLE)

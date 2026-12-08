@@ -1,5 +1,15 @@
 # Work board
 
+## PR #35 evidence repair follow-up
+
+- User approved implementing numbered passage selection on review branch
+  `codex/evidence-passage-selection`. Python copies one contiguous range from a
+  cited source snapshot verbatim. Factual review, quote validation and retry limits still apply.
+- All 109 offline publication tests passed, including the dash mismatch and an
+  attempt to select noncontiguous passages. The generated-page check passed.
+- Test report and code diff are pending review. Integration and deployment
+  approvals are pending. No paid run was made.
+
 ## PR #24 validation follow-up
 
 - User confirmed the proposed scope: preserve blocking treatment for unsupported inference,
