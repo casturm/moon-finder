@@ -7,8 +7,9 @@
   cited source snapshot verbatim. Factual review, quote validation and retry limits still apply.
 - All 109 offline publication tests passed, including the dash mismatch and an
   attempt to select noncontiguous passages. The generated-page check passed.
-- Test report and code diff are pending review. Integration and deployment
-  approvals are pending. No paid run was made.
+- User authorized merging the published evidence repair diff into main.
+  The combined tree passed all 109 tests and the generated-page check.
+  No separate test-report or deployment approval was given. No paid run was made.
 
 ## PR #24 validation follow-up
 
