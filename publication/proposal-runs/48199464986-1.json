@@ -1,0 +1,429 @@
+{
+  "run": {
+    "date": "2026-12-09",
+    "run_id": "48199464986-1",
+    "status": "awaiting-human-review",
+    "calls": [
+      {
+        "stage": "You are the Moon Journal editor",
+        "reservation_id": "319e3ffb-e6fe-4ca8-b9d7-13bbd8cf6dd9",
+        "model": "gpt-6-luna",
+        "state": "settled",
+        "usage": {
+          "input_tokens": 4117,
+          "input_tokens_details": {
+            "cache_write_tokens": 4114,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 4114
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 712,
+          "output_tokens_details": {
+            "reasoning_tokens": 595
+          },
+          "total_tokens": 4829
+        },
+        "response_id": "resp_0e4a9be8288992c5016b18a5ae757887d1826b2ba48ba39bae",
+        "response_model": "gpt-6-luna",
+        "response_status": "completed",
+        "incomplete_details": null
+      },
+      {
+        "stage": "You are the Moon Journal editor",
+        "reservation_id": "3990e091-cb40-4efa-8fcf-f2f2bdc3e3c3",
+        "model": "gpt-6-luna",
+        "state": "settled",
+        "usage": {
+          "input_tokens": 4258,
+          "input_tokens_details": {
+            "cache_write_tokens": 4255,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 4255
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 166,
+          "output_tokens_details": {
+            "reasoning_tokens": 119
+          },
+          "total_tokens": 4424
+        },
+        "response_id": "resp_0c76c82643b0db17016b18a5b932dc87d1a6afca8f67afb0fa",
+        "response_model": "gpt-6-luna",
+        "response_status": "completed",
+        "incomplete_details": null
+      },
+      {
+        "stage": "Write or revise a factual 250\u2013650 word lunar article in original language",
+        "reservation_id": "157209b5-606e-4c21-9073-7fa5f6cc902a",
+        "model": "gpt-6-luna",
+        "state": "settled",
+        "usage": {
+          "input_tokens": 4316,
+          "input_tokens_details": {
+            "cache_write_tokens": 4313,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 4313
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 1163,
+          "output_tokens_details": {
+            "reasoning_tokens": 666
+          },
+          "total_tokens": 5479
+        },
+        "response_id": "resp_0a398d1c0166eceb016b18a5bffa7087d187086ad0258a8674",
+        "response_model": "gpt-6-luna",
+        "response_status": "completed",
+        "incomplete_details": null
+      },
+      {
+        "stage": "You are the Moon Journal editor",
+        "reservation_id": "c6f2141b-1a96-44b2-995c-dedfce656a9a",
+        "model": "gpt-6-luna",
+        "state": "settled",
+        "usage": {
+          "input_tokens": 4814,
+          "input_tokens_details": {
+            "cache_write_tokens": 4811,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 4811
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 61,
+          "output_tokens_details": {
+            "reasoning_tokens": 14
+          },
+          "total_tokens": 4875
+        },
+        "response_id": "resp_05ad27358b5b26b9016b18a5ccadbc87d19a4b491ce4a75ddc",
+        "response_model": "gpt-6-luna",
+        "response_status": "completed",
+        "incomplete_details": null
+      },
+      {
+        "stage": "Independently audit every factual claim in this draft against supplied sources",
+        "reservation_id": "0495472d-7d08-46df-9e5d-5452e1d548d9",
+        "model": "gpt-6-luna",
+        "state": "settled",
+        "usage": {
+          "input_tokens": 6315,
+          "input_tokens_details": {
+            "cache_write_tokens": 6312,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 6312
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 4237,
+          "output_tokens_details": {
+            "reasoning_tokens": 3230
+          },
+          "total_tokens": 10552
+        },
+        "response_id": "resp_02e607c752bdc97d016b18a5d2101c87d19e1ec3dcc100d430",
+        "response_model": "gpt-6-luna",
+        "response_status": "completed",
+        "incomplete_details": null
+      },
+      {
+        "stage": "You are the Moon Journal editor",
+        "reservation_id": "7cfb8951-3793-4e87-99c1-4c97c1ae6c42",
+        "model": "gpt-6-luna",
+        "state": "settled",
+        "usage": {
+          "input_tokens": 6390,
+          "input_tokens_details": {
+            "cache_write_tokens": 6387,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 6387
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 155,
+          "output_tokens_details": {
+            "reasoning_tokens": 47
+          },
+          "total_tokens": 6545
+        },
+        "response_id": "resp_04e261740205ebd4016b18a5ed9f3887d18773c871603a8b2a",
+        "response_model": "gpt-6-luna",
+        "response_status": "completed",
+        "incomplete_details": null
+      },
+      {
+        "stage": "Write or revise a factual 250\u2013650 word lunar article in original language",
+        "reservation_id": "8b3479b4-ef96-4eac-aaa2-d886cdbff7f1",
+        "model": "gpt-6-luna",
+        "state": "settled",
+        "usage": {
+          "input_tokens": 5296,
+          "input_tokens_details": {
+            "cache_write_tokens": 5293,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 5293
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 1003,
+          "output_tokens_details": {
+            "reasoning_tokens": 509
+          },
+          "total_tokens": 6299
+        },
+        "response_id": "resp_0b079a8da4a99665016b18a5f3718c87d19cf1772d13348579",
+        "response_model": "gpt-6-luna",
+        "response_status": "completed",
+        "incomplete_details": null
+      },
+      {
+        "stage": "You are the Moon Journal editor",
+        "reservation_id": "bd5b2a2a-006a-49fc-8126-8ec7f05673e8",
+        "model": "gpt-6-luna",
+        "state": "settled",
+        "usage": {
+          "input_tokens": 5012,
+          "input_tokens_details": {
+            "cache_write_tokens": 5009,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 5009
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 79,
+          "output_tokens_details": {
+            "reasoning_tokens": 40
+          },
+          "total_tokens": 5091
+        },
+        "response_id": "resp_057e2fcefc478b94016b18a5fea8fc87d1a61dc3813988521c",
+        "response_model": "gpt-6-luna",
+        "response_status": "completed",
+        "incomplete_details": null
+      },
+      {
+        "stage": "Independently audit every factual claim in this draft against supplied sources",
+        "reservation_id": "226cd226-7d18-4e75-aa9e-14621896d7a5",
+        "model": "gpt-6-luna",
+        "state": "settled",
+        "usage": {
+          "input_tokens": 6321,
+          "input_tokens_details": {
+            "cache_write_tokens": 6318,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 6318
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 3422,
+          "output_tokens_details": {
+            "reasoning_tokens": 2400
+          },
+          "total_tokens": 9743
+        },
+        "response_id": "resp_0a402ea00950e8c6016b18a604670087d1872bdd13372f4d0e",
+        "response_model": "gpt-6-luna",
+        "response_status": "completed",
+        "incomplete_details": null
+      },
+      {
+        "stage": "You are the Moon Journal editor",
+        "reservation_id": "de344540-348a-467e-abe0-624ea15307ce",
+        "model": "gpt-6-luna",
+        "state": "settled",
+        "usage": {
+          "input_tokens": 6195,
+          "input_tokens_details": {
+            "cache_write_tokens": 6192,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 6192
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 172,
+          "output_tokens_details": {
+            "reasoning_tokens": 39
+          },
+          "total_tokens": 6367
+        },
+        "response_id": "resp_014f5f85cd4a8bb5016b18a61b92e487d18ef87fdb3a6121aa",
+        "response_model": "gpt-6-luna",
+        "response_status": "completed",
+        "incomplete_details": null
+      },
+      {
+        "stage": "Write or revise a factual 250\u2013650 word lunar article in original language",
+        "reservation_id": "9e8b905b-d359-4d43-aa38-de8aa11b2b7b",
+        "model": "gpt-6-luna",
+        "state": "settled",
+        "usage": {
+          "input_tokens": 5040,
+          "input_tokens_details": {
+            "cache_write_tokens": 5037,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 5037
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 814,
+          "output_tokens_details": {
+            "reasoning_tokens": 293
+          },
+          "total_tokens": 5854
+        },
+        "response_id": "resp_0637e54da9bc3173016b18a621de7c87d1a390c01ddce71214",
+        "response_model": "gpt-6-luna",
+        "response_status": "completed",
+        "incomplete_details": null
+      },
+      {
+        "stage": "You are the Moon Journal editor",
+        "reservation_id": "1d13ed47-ec64-4fad-8180-3aab07f0ba49",
+        "model": "gpt-6-luna",
+        "state": "settled",
+        "usage": {
+          "input_tokens": 5191,
+          "input_tokens_details": {
+            "cache_write_tokens": 5188,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 5188
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 82,
+          "output_tokens_details": {
+            "reasoning_tokens": 44
+          },
+          "total_tokens": 5273
+        },
+        "response_id": "resp_0c566f0e875065a8016b18a62c16e487d1b1af0ccb92ff1148",
+        "response_model": "gpt-6-luna",
+        "response_status": "completed",
+        "incomplete_details": null
+      },
+      {
+        "stage": "Independently audit every factual claim in this draft against supplied sources",
+        "reservation_id": "cb444dfb-8eff-4f11-931c-5692eb2d2cf4",
+        "model": "gpt-6-luna",
+        "state": "settled",
+        "usage": {
+          "input_tokens": 6348,
+          "input_tokens_details": {
+            "cache_write_tokens": 6345,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 6345
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 2724,
+          "output_tokens_details": {
+            "reasoning_tokens": 1717
+          },
+          "total_tokens": 9072
+        },
+        "response_id": "resp_0213a4e54427ab2f016b18a6322b1c87d194ad8542c869b33e",
+        "response_model": "gpt-6-luna",
+        "response_status": "completed",
+        "incomplete_details": null
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://science.nasa.gov/moon/facts/",
+        "sha256": "6745027d2984114251470d81e94f20209601c1042741cf331eaee72db08d4af6"
+      },
+      {
+        "url": "https://science.nasa.gov/moon/moon-phases/",
+        "sha256": "95b64d9821c0e90d8646749e423379987cdc2ae40b329ec93e42429b4abb2cb3"
+      },
+      {
+        "url": "https://science.nasa.gov/moon/tides/",
+        "sha256": "7a8f015314201973554a606fc74966b797d194a540a98d97820a5a03fb9041a1"
+      },
+      {
+        "url": "https://science.nasa.gov/moon/exploration/",
+        "sha256": "bbce50acc56df6125932e722a96de2631d20a2e26c4f361b204ed866ae12a6bd"
+      },
+      {
+        "url": "https://science.nasa.gov/moon/eclipses/",
+        "sha256": "e89b5b4103d5f5e19a62f58d3978f7708c9f531cb56bac268e5718008db39616"
+      }
+    ],
+    "duplicate_rejections": 0,
+    "indexed_articles": 9,
+    "editor_decisions": 7
+  },
+  "title_index": [
+    {
+      "title": "Why Don\u2019t Eclipses Happen Every Month?",
+      "slug": "why-dont-eclipses-happen-every-month",
+      "date": "2026-10-25",
+      "path": "publication/articles/2026-10-25.json"
+    },
+    {
+      "title": "Why the Moon Is Sometimes Visible During the Day",
+      "slug": "why-the-moon-is-sometimes-visible-during-the-day",
+      "date": "2026-10-26",
+      "path": "publication/articles/2026-10-26.json"
+    },
+    {
+      "title": "Why a Lunar Month Is Longer Than the Moon\u2019s Orbit",
+      "slug": "why-lunar-month-longer-than-moons-orbit",
+      "date": "2026-11-11",
+      "path": "publication/articles/2026-11-11.json"
+    },
+    {
+      "title": "The Moon Has Tides Too\u2014But They Don\u2019t Look Like Earth\u2019s",
+      "slug": "moon-tides-earth-gravity-lunar-scarps",
+      "date": "2026-11-15",
+      "path": "publication/articles/2026-11-15.json"
+    },
+    {
+      "title": "Where Moon Water Hides\u2014and Why It Is Hard to Use",
+      "slug": "where-moon-water-hides-and-why-it-is-hard-to-use",
+      "date": "2026-11-18",
+      "path": "publication/articles/2026-11-18.json"
+    },
+    {
+      "title": "Why the Moon\u2019s Far Side Is Not Its Dark Side",
+      "slug": "why-the-moons-far-side-is-not-its-dark-side",
+      "date": "2026-11-21",
+      "path": "publication/articles/2026-11-21.json"
+    },
+    {
+      "title": "Why the Moon Turns Red During a Total Lunar Eclipse",
+      "slug": "why-moon-turns-red-total-lunar-eclipse",
+      "date": "2026-11-24",
+      "path": "publication/articles/2026-11-24.json"
+    },
+    {
+      "title": "What Lunar Craters Reveal About the Moon\u2019s History",
+      "slug": "what-lunar-craters-reveal-about-the-moons-history",
+      "date": "2026-12-03",
+      "path": "publication/articles/2026-12-03.json"
+    },
+    {
+      "title": "How Meteoroid Impacts Set Lunar Water in Motion",
+      "slug": "meteoroid-impacts-release-lunar-water",
+      "date": "2026-12-04",
+      "path": "publication/articles/2026-12-04.json"
+    }
+  ],
+  "rejections": []
+}
