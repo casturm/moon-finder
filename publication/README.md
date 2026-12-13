@@ -99,3 +99,5 @@ are create-only, never silently replaced. If persistence fails, preserve the art
 resolve the failure before rerunning paid generation. Local runs only write the ignored
 output directory; they do not write GitHub audit history. No new service, model call,
 spending limit, automatic merge or deployment is introduced.
+
+See [Moon Journal model evaluation](model-evaluation.md) for configured model IDs, call telemetry, and the manual writing comparison.

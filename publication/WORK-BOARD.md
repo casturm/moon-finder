@@ -1,5 +1,12 @@
 # Work board
 
+## Manual model evaluation
+
+- Review branch `codex/model-evaluation` adds the model inventory, call telemetry and a
+  one-case blind writing comparison with an offline plan and explicit local budget cap.
+- All 114 offline publication tests passed and rebuilding the journal produced no changes.
+  No paid model calls were made. Test report, code diff, integration and deployment approvals are pending.
+
 ## PR #35 evidence repair follow-up
 
 - User approved implementing numbered passage selection on review branch
