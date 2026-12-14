@@ -1,0 +1,30 @@
+{
+  "title": "What the Moon\u2019s Exosphere Can\u2014and Can\u2019t\u2014Do",
+  "slug": "moons-exosphere-can-and-cant-do",
+  "category": "science",
+  "paragraphs": [
+    {
+      "text": "The Moon does have an atmosphere, but NASA describes it as very thin and tenuous, and calls it an exosphere. It is not breathable. These details matter: the Moon is not literally without an atmosphere, yet its exosphere is not a substantial blanket of gas around the surface. NASA\u2019s description sets out both the presence of this thin atmosphere and a basic limit on what it can provide: it does not make the lunar surface a protected or breathable environment.",
+      "sources": [
+        "https://science.nasa.gov/moon/facts/"
+      ]
+    },
+    {
+      "text": "NASA states directly that the Moon\u2019s weak atmosphere provides no protection from the Sun\u2019s radiation or impacts from meteoroids. Its account of the lunar surface explains the consequence for incoming objects: the atmosphere is too sparse to impede impacts, and asteroids, meteoroids, and comets strike the Moon, leaving craters. The surface is covered by lunar regolith, a layer of fragmented rock and powdery dust. Many craters have remained preserved for billions of years, providing evidence of the Moon\u2019s impact history. The exosphere exists, but it does not stop these impacts or shield the surface from solar radiation.",
+      "sources": [
+        "https://science.nasa.gov/moon/facts/"
+      ]
+    },
+    {
+      "text": "The exosphere\u2019s limits are also relevant to the question of life. NASA says the Moon\u2019s weak atmosphere and lack of liquid water cannot support life as we know it. That statement concerns the combination of those conditions; it does not mean that the Moon has no atmosphere, since NASA identifies its thin atmosphere as an exosphere. The distinction is straightforward: the Moon has a tenuous atmosphere, but it is not breathable and does not protect the surface from solar radiation or meteoroid impacts. These are the limits NASA identifies, without implying that the exosphere provides broader environmental protection.",
+      "sources": [
+        "https://science.nasa.gov/moon/facts/"
+      ]
+    }
+  ],
+  "date": "2026-12-14",
+  "topic": "What the Moon\u2019s Exosphere Can\u2014and Can\u2019t\u2014Do",
+  "editorial_notes": [
+    "The limits of the exosphere are repeated across all three paragraphs. Consider consolidating some of that material, while retaining the distinction between the Moon having an atmosphere and that atmosphere offering little protection."
+  ]
+}
