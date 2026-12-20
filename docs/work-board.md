@@ -1,5 +1,11 @@
 # Moon Finder work board
 
+## Daily lunar almanac — awaiting review
+
+Branch `codex/daily-almanac`. Requested prototype. Journal opens on the reader’s local day with dated links, noon illumination, approximate phase and full moon countdown, opt-in local horizon estimates, phase tips and a rotating published story. Browser calculation requires no daily commit. New stories retain the existing proposal schedule and human review. The index renderer preserves the almanac on regeneration.
+
+Passed Node checks with SunCalc 1.9.0 (`node tests/daily.mjs` with SUNCALC_FIXTURE), Python syntax and index template comparison using current links. Browser and device checks pending (Chromium executable unavailable). No separate approvals recorded. Integration and deployment pending.
+
 ## Alignment feedback follow-up
 
 Review branch: `codex/compass-alignment-feedback`. User screenshots show nearly coincident markers without green and frequent amber. Restored geometric 5° green alignment outside the low-accuracy warning state; reported uncertainty no longer consumes that tolerance. Amber now requires reported uncertainty above 30° for 1.5 seconds and clears at 20° or better, preventing brief spikes and boundary fluctuations from dominating the UI. These are display policy thresholds, not improved sensor precision. Uncalibrated readings remain unavailable. After receiving the implementation summary and browser-check results, the user explicitly requested commit, merge, and push of this alignment fix. Code integration and publication through the existing Pages configuration are authorized. No separate requirements or test-report approval is inferred. Git refs and the Pages workflow record delivery. All 11 browser UI groups passed, including restored green with 10° reported uncertainty, brief-spike suppression, sustained-warning entry, and 25°/20° recovery boundaries. The green merged-circle screenshot was visually inspected. Syntax and whitespace checks passed. Physical-device validation is pending.
