@@ -288,7 +288,24 @@ def render(archive, destination):
         (destination / 'articles').mkdir(exist_ok=True)
         (destination / 'articles' / name).write_text(page(a['title'], body, '../journal.css'))
         links.append('<li><a href="articles/' + name + '">' + html.escape(a['title']) + '</a> <small>' + a['date'] + '</small></li>')
-    body = '<nav><a href="../">Open Moon Finder ↗</a></nav><p>SCIENCE · HISTORY · OBSERVING</p><h1>A little closer to the Moon.</h1><p>A daily experiment in sourced lunar stories. AI researches and drafts; a person reviews before publication.</p><ul>' + ''.join(links) + '</ul>'
+    body = """<nav><a href="../">Open Moon Finder ↗</a></nav>
+<h1>Moon Journal</h1>
+<section id="daily" hidden aria-label="Daily lunar almanac">
+  <nav aria-label="Change day"><a id="prev">← Previous</a> · <a href="./">Today</a> · <a id="next">Next →</a></nav>
+  <p><a id="date"></a></p>
+  <h2 id="phase"></h2>
+  <div id="light"></div>
+  <p id="tip"></p>
+  <button id="locate" type="button">Use my location for moonrise &amp; moonset</button>
+  <p id="times" role="status"></p>
+  <small id="zone"></small>
+  <p id="pick" hidden>From the archive · </p>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/suncalc@1.9.0/suncalc.js" defer></script>
+<script src="daily.js" defer></script>
+<h2>All stories</h2>
+<p>AI researches and drafts these stories. A person reviews each one before publication.</p>
+""" + '<ul>' + ''.join(links) + '</ul>'
     if not links: body += '<p>Our first story is being prepared. In the meantime, explore the Moon in Moon Finder.</p>'
     (destination / 'index.html').write_text(page('Moon Journal — Moon Finder', body))
 

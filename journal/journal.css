@@ -1,1 +1,27 @@
 :root{color-scheme:dark;font:18px/1.7 system-ui,sans-serif;background:#101723;color:#e9eaf0}main{max-width:740px;margin:8vh auto;padding:24px}h1{font-family:Georgia,serif;font-size:clamp(2.4rem,6vw,4rem);line-height:1.1;font-weight:400}a{color:#d9c39c;text-underline-offset:4px}nav,small{font-size:.9rem;color:#aeb8c8}ul{padding-left:1.2rem}li{margin:1rem 0}
+
+#daily {
+  padding: clamp(1rem, 4vw, 2rem);
+  background: linear-gradient(145deg, #22334b, #151f2f);
+  border: 1px solid #394960;
+  border-radius: 1rem;
+}
+#daily h2 { font: 2rem/1.15 Georgia, serif; margin: .5rem 0 }
+#daily nav { display: flex; justify-content: space-between; flex-wrap: wrap }
+#daily nav a { padding: .5rem 0 }
+#daily button {
+  background: #ead4aa;
+  color: #101723;
+  border: none;
+  border-radius: .5rem;
+  padding: .75rem;
+  font: inherit;
+  cursor: pointer;
+}
+#light { color: #cbd8eb }
+#times:empty { margin: .5rem }
+@media (max-width: 520px) {
+  main:has(#daily) { margin: 0 auto; padding: 12px }
+  main:has(#daily) h1 { margin: .4em 0 }
+  #daily nav { font-size: .8rem }
+}
