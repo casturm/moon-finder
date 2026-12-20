@@ -1,0 +1,36 @@
+Moon Finder astronomy uses a Swift port of the lunar position and illumination
+calculations from SunCalc 1.9.0 by Vladimir Agafonkin.
+https://github.com/mourner/suncalc/tree/v1.9.0
+
+Moon phase names, true bearing, bright-limb screen conventions, and approximate
+surface orientation follow the Moon Finder web baseline f6ccd217d668131794bab7340ae346161c0f8fda.
+
+Lunar albedo: NASA's Scientific Visualization Studio, LRO LROC camera and LOLA
+laser altimeter teams, CGI Moon Kit visualizer Ernie Wright (USRA), and
+scientist Noah Petro (NASA/GSFC). The bundled 2048×1024 map is identical to
+images/lunar-albedo.jpg in the web baseline.
+https://svs.gsfc.nasa.gov/4720
+https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_2k.jpg
+
+SunCalc license
+
+Copyright (c) 2014, Vladimir Agafonkin
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+   1. Redistributions of source code must retain the above copyright notice, this list of
+      conditions and the following disclaimer.
+   2. Redistributions in binary form must reproduce the above copyright notice, this list
+      of conditions and the following disclaimer in the documentation and/or other materials
+      provided with the distribution.
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR
+TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
