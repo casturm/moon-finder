@@ -7,15 +7,19 @@
   }
 
   const phases = [
-    ['New moon', 'Try the western sky after sunset over the next few days. How soon can you spot the returning crescent?'],
-    ['Waxing crescent', 'Look for a faint glow on the unlit side. Sunlight reflected by Earth can reveal the whole disk.'],
-    ['First quarter', 'Scan the boundary between light and dark with binoculars. Long shadows bring crater rims into relief.'],
-    ['Waxing gibbous', 'Sketch the narrow strip of darkness along the edge. Compare it with tomorrow’s Moon.'],
-    ['Full moon', 'Trace the dark plains with your eyes. What pattern do you see before you look at a lunar map?'],
-    ['Waning gibbous', 'Try looking west in the morning. Can you still pick out the dark plains against a blue sky?'],
-    ['Last quarter', 'Look for the half-lit Moon in the morning. Along the dividing line, the Sun is setting on the lunar landscape.'],
-    ['Waning crescent', 'Check the eastern sky before dawn. Watch how the crescent thins from one morning to the next.']
+    ['New moon', 'Around new moon, the Moon is usually lost in the Sun’s glare. Over the next few evenings, a thin crescent returns low in the west after sunset.'],
+    ['Waxing crescent', 'Sometimes the whole Moon is visible inside the curve of the bright crescent. That faint glow is earthshine, sunlight reflected from Earth onto the Moon.'],
+    ['First quarter', 'The Moon looks half lit. Through binoculars, the dividing line looks ragged in places where crater rims catch the first light of lunar sunrise.'],
+    ['Waxing gibbous', 'One edge of the Moon still falls short of a perfect circle. The dark sliver shrinks as the Moon fills out. Along that boundary, binoculars can reveal long shadows cast by crater rims.'],
+    ['Full moon', 'The dark patches you can see with the naked eye are vast plains of cooled lava. Early astronomers mistook them for seas.'],
+    ['Waning gibbous', 'The Moon often lingers in the morning sky after sunrise. Against the blue, its dark plains can look almost as pale as the sky itself.'],
+    ['Last quarter', 'The half-lit Moon is often visible in the morning. Along the line between light and dark, the Sun is setting on the Moon.'],
+    ['Waning crescent', 'A slender crescent low in the east before sunrise can make a beautiful photograph with a rooftop or a tree in silhouette.']
   ];
+  const heading = document.createElement('h3');
+  heading.textContent = 'What to look for';
+  el('tip').before(heading);
+
   const day = 86400000;
   const key = d => [d.getFullYear(), d.getMonth()+1, d.getDate()]
     .map(n => String(n).padStart(2,'0')).join('-');
