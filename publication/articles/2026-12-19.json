@@ -1,0 +1,31 @@
+{
+  "title": "Why the Moon\u2019s Surface Swings Between Extreme Heat and Cold",
+  "slug": "moon-surface-extreme-heat-cold",
+  "category": "science",
+  "paragraphs": [
+    {
+      "text": "NASA gives approximate lunar surface temperatures of 127 degrees Celsius (260 degrees Fahrenheit) in full sunlight and \u2212173 degrees Celsius (\u2212280 degrees Fahrenheit) in darkness. These are temperatures associated with the Moon\u2019s surface under different lighting conditions. NASA also describes the Moon as having a very thin, tenuous atmosphere called an exosphere. Keeping these points distinct helps: the temperature figures describe hot and cold surface conditions, while the exosphere description identifies the kind of atmosphere surrounding the Moon.",
+      "sources": [
+        "https://science.nasa.gov/moon/facts/"
+      ]
+    },
+    {
+      "text": "The Moon\u2019s rotation and orbit help explain why illumination at a location changes on a slow cycle. NASA says the Moon rotates at the same rate that it revolves around Earth, completing each in about 27 Earth days. Because Earth is moving around the Sun as well, the Moon appears to orbit Earth every 29 days from our perspective. As the Moon orbits, different parts of its surface are in sunlight or darkness at different times. The matched rotation and orbit therefore provide context for the extended changes between illumination and darkness, without making the temperature figures themselves measures of how long either condition lasts.",
+      "sources": [
+        "https://science.nasa.gov/moon/facts/"
+      ]
+    },
+    {
+      "text": "The exosphere is relevant to the setting in which those surface temperatures occur. NASA characterizes it as very thin and weak, and says it does not provide protection from the Sun\u2019s radiation. Together, the lighting cycle and this description help frame the contrast: the surface reaches the reported high in full Sun and the low in darkness, while the Moon\u2019s atmosphere is extremely tenuous and offers no protection from solar radiation. The reported temperatures are the measurements; the rotation, changing illumination and exosphere describe environmental conditions, not separate temperature readings.",
+      "sources": [
+        "https://science.nasa.gov/moon/facts/"
+      ]
+    }
+  ],
+  "date": "2026-12-19",
+  "topic": "Why the Moon\u2019s Surface Swings Between Extreme Heat and Cold",
+  "editorial_notes": [
+    "The exosphere\u2019s thinness and lack of protection from solar radiation are mentioned in both the first and third paragraphs. Consider tightening one mention.",
+    "The final sentence reiterates the distinction between temperature readings and environmental context already made earlier; it could be shortened."
+  ]
+}
