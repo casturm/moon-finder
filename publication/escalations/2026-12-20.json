@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-20",
+  "status": "needs-human-input",
+  "question": "The selected crater-formation topic needs direct evidence for how impacts excavate material and form craters, but the retrieved excerpts do not establish those mechanisms and no research actions remain. May I get approval for additional research or a new evidence-backed topic before drafting?",
+  "topic": {
+    "topic": "How Lunar Impacts Make Craters",
+    "angle": "Explain how an incoming object excavates lunar soil and rock, producing a bowl-shaped crater and ejecta; distinguish the formation process from articles about what craters reveal historically or how to identify fresh ones.",
+    "source_urls": [
+      "https://science.nasa.gov/moon/lunar-craters/",
+      "https://science.nasa.gov/moon/lunar-craters/why-study-craters/",
+      "https://science.nasa.gov/solar-system/moon/meteoroid-strikes-eject-precious-water-from-moon/"
+    ]
+  },
+  "feedback": [],
+  "review_issues": [],
+  "decisions": [
+    {
+      "step": 1,
+      "action": "choose_topic",
+      "reason": "Lunar libration is distinct from the indexed phase, orbit, and far-side articles, and NASA\u2019s Moon overview is already retrieved.",
+      "result": "completed"
+    },
+    {
+      "step": 2,
+      "action": "research",
+      "reason": "The current libration topic lacks a directly relevant approved source. Research this catalog page for a distinct, supportable crater topic rather than drafting on thin evidence.",
+      "result": "completed"
+    },
+    {
+      "step": 3,
+      "action": "choose_topic",
+      "reason": "The libration topic lacks a directly relevant source in the retrieved material or remaining catalog. A focused crater-formation explainer is distinct from the indexed crater-history and fresh-crater articles; research can establish its evidence base.",
+      "result": "completed"
+    },
+    {
+      "step": 4,
+      "action": "research",
+      "reason": "The retrieved crater page excerpt does not establish how impacts excavate material or form craters. Check this relevant approved source before drafting.",
+      "result": "completed"
+    },
+    {
+      "step": 5,
+      "action": "research",
+      "reason": "The retrieved crater-page excerpts do not support the proposed explanation of how impacts excavate and eject lunar material. Check this directly relevant impact source before drafting.",
+      "result": "completed"
+    },
+    {
+      "step": 6,
+      "action": "escalate",
+      "reason": "",
+      "result": "completed"
+    }
+  ],
+  "article_proposed": false,
+  "draft_available": false,
+  "factual_review_complete": false,
+  "reviewer_factual_verdict_passed": false,
+  "evidence_validation_passed": false,
+  "stop": null,
+  "next_action": "Resolve the editorial question before a new proposal run. The saved draft is not approved for publication by this run."
+}
