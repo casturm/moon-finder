@@ -33,18 +33,45 @@ SOURCES = [
     'https://science.nasa.gov/moon/lunar-craters/',
     'https://science.nasa.gov/moon/lunar-craters/why-study-craters/',
     'https://science.nasa.gov/earth/earth-observatory/fresh-craters-on-the-moon-and-earth-39769/',
+    'https://science.nasa.gov/moon/formation/',
+    'https://science.nasa.gov/moon/composition/',
+    'https://science.nasa.gov/moon/moonquakes/',
+    'https://science.nasa.gov/moon/viewing-tips/',
+    'https://science.nasa.gov/earth/earth-observatory/earthshine-83782/',
+    'https://science.nasa.gov/photojournal/kepler-crater-ejecta/',
+    'https://science.nasa.gov/solar-system/planetary-analogs/',
+    'https://science.nasa.gov/biological-physical/what-is-lunar-regolith/',
 ]
+
+
+def seed_sources(day):
+    # Keep the core overview and observing reference; rotate three other approved
+    # pages by UTC date so each run can start with different evidence, at the same
+    # five-page retrieval cost. Every catalog URL remains eligible for research.
+    rotating = SOURCES[2:]
+    start = (dt.date.fromisoformat(day).toordinal() * 3) % len(rotating)
+    return SOURCES[:2] + [rotating[(start + offset) % len(rotating)] for offset in range(3)]
 
 
 class Text(HTMLParser):
     def __init__(self):
-        super().__init__(); self.parts = []; self.hidden = 0
+        super().__init__(); self.parts = []; self.main_parts = []; self.hidden = 0; self.main = 0
     def handle_starttag(self, tag, attrs):
         if tag in ('script', 'style', 'nav', 'footer'): self.hidden += 1
+        if tag == 'main': self.main += 1
     def handle_endtag(self, tag):
         if tag in ('script', 'style', 'nav', 'footer'): self.hidden = max(0, self.hidden - 1)
+        if tag == 'main': self.main = max(0, self.main - 1)
     def handle_data(self, data):
-        if not self.hidden and data.strip(): self.parts.append(data.strip())
+        if not self.hidden and data.strip():
+            self.parts.append(data.strip())
+            if self.main: self.main_parts.append(data.strip())
+
+    def snapshot(self):
+        # NASA pages can have long site-wide menus before the article. Prefer
+        # substantive main content, with a fallback for pages without a main tag.
+        main_text = ' '.join(self.main_parts)
+        return (main_text if len(main_text) >= 500 else ' '.join(self.parts))[:18000]
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -63,7 +90,7 @@ def fetch(url):
         raw = response.read(2000001)
         if len(raw) > 2000000: raise ValueError('Source too large')
     parser = Text(); parser.feed(raw.decode('utf-8'))
-    text = ' '.join(parser.parts)[:18000]
+    text = parser.snapshot()
     if len(text) < 500: raise ValueError('Source too short')
     return {'url': url, 'text': text, 'sha256': hashlib.sha256(raw).hexdigest()}
 
@@ -327,7 +354,8 @@ def run(day, out):
             report['status'] = 'already-published'; return
         if len(archive) >= 30: raise ValueError('30-article experiment complete; review before extending')
         sources = []
-        for url in SOURCES[:5]:
+        report['seed_urls'] = seed_sources(day)
+        for url in report['seed_urls']:
             try: sources.append(fetch(url))
             except Exception as e: report['sources'].append({'url': url, 'error': type(e).__name__})
         if len(sources) < 2: raise ValueError('Fewer than two usable source pages')

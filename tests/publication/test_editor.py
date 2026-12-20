@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from publication.editor import Editor
+from publication.editor import Editor, source_view, PREVIEW_WINDOW, PREVIEW_COUNT
 from publication.spending import BudgetStop, config
 from publication.pipeline import SOURCES, validate, validate_review
 
@@ -34,6 +34,77 @@ class EditorTests(unittest.TestCase):
             fetch or (lambda url: dict(SOURCE,url=url)), validate, validate_review,
             limits or config()['editor'])
         return editor
+    def test_preview_is_bounded_and_represents_more_than_the_head(self):
+        content = 'A' * 6000 + 'B' * 6000 + 'C' * 6000
+        view = source_view(dict(SOURCE, text=content))
+        self.assertFalse(view['complete'])
+        self.assertEqual(view['snapshot_chars'], len(content))
+        self.assertEqual(len(view['passages']), PREVIEW_COUNT)
+        self.assertEqual(view['passages'][0]['offset'], 0)
+        self.assertEqual(view['passages'][-1]['offset'], len(content)-PREVIEW_WINDOW)
+        for passage in view['passages']:
+            offset = passage['offset']
+            self.assertEqual(passage['text'], content[offset:offset+PREVIEW_WINDOW])
+        self.assertNotIn('text', view)
+
+    def test_pr42_topic_retrieves_libration_passage_beyond_first_1000_chars(self):
+        content = ('Background about observing the Moon. ' * 300 +
+                   'Libration is an apparent wobble of the Moon. Its orbital motion changes the view. ' +
+                   ' More background. ' * 150)[:18000]
+        phrase = 'Libration is an apparent wobble of the Moon.'
+        self.assertGreater(content.index(phrase), 1000)
+        view = source_view(dict(SOURCE, text=content),
+                           {'topic': 'Lunar libration', 'angle': 'Explain apparent wobble'})
+        self.assertTrue(any(phrase in passage['text'] for passage in view['passages']))
+
+    def test_inspect_reads_complete_saved_snapshot_without_fetch(self):
+        content = 'Background. ' * 1100 + SOURCE['text']
+        e = self.make([{'action': 'inspect', 'source_url': URL}, TOPIC, {'action':'draft'},
+                       ARTICLE, {'action':'check'}, REVIEW, {'action':'submit'}],
+                      fetch=lambda _: self.fail('Inspect must not fetch'))
+        e.sources[0] = dict(SOURCE, text=content)
+        self.assertIsNotNone(e.run())
+        self.assertFalse(e.model.inputs[0]['sources'][0]['complete'])
+        after_inspect = e.model.inputs[1]['sources'][0]
+        self.assertTrue(after_inspect['complete'])
+        self.assertEqual(after_inspect['passages'], [{'offset':0, 'text':content}])
+        self.assertEqual(e.researches, 0)
+        self.assertEqual(e.model.inputs[3]['sources'][0]['text'], content)
+        self.assertEqual(e.model.inputs[5]['sources'][0]['text'], content)
+
+    def test_inspect_rejects_unretrieved_sources_and_does_not_authorize_submission(self):
+        e = self.make([TOPIC, {'action':'inspect','source_url': SOURCES[5]}, {'action':'submit'},
+                       {'action':'escalate','question':'No reviewed draft'}],
+                      fetch=lambda _: self.fail('Inspect must not fetch'))
+        self.assertIsNone(e.run())
+        self.assertIn('already retrieved', e.history[1]['feedback'][0])
+        self.assertIn('passing check', e.history[2]['feedback'][0])
+        self.assertEqual(e.researches, 0)
+
+    def test_research_focuses_new_snapshot_and_demotes_old_focus(self):
+        new_url = SOURCES[5]
+        content = 'Evidence about lunar science. ' * 500
+        e = self.make([TOPIC, {'action':'research','source_urls':[new_url]},
+                       {'action':'escalate','question':'Test stop'}],
+                      fetch=lambda url: dict(SOURCE, url=url, text=content))
+        e.sources[0] = dict(SOURCE, text=content)
+        self.assertIsNone(e.run())
+        self.assertTrue(e.model.inputs[1]['sources'][0]['complete'])
+        self.assertFalse(e.model.inputs[2]['sources'][0]['complete'])
+        self.assertEqual(e.model.inputs[2]['sources'][1]['passages'], [{'offset':0,'text':content}])
+        self.assertTrue(e.model.inputs[2]['sources'][1]['complete'])
+        self.assertEqual(e.researches, 1)
+
+    def test_editor_context_bounds_source_text_at_max_retrieval_count(self):
+        e = self.make([])
+        e.sources = [dict(SOURCE, url=url, text='A'*18000) for url in SOURCES[:9]]
+        e.focused_source = e.sources[0]['url']
+        context = e.context(0)
+        visible = sum(len(passage['text']) for source in context['sources'] for passage in source['passages'])
+        self.assertLessEqual(visible, 18000 + 8 * PREVIEW_COUNT * PREVIEW_WINDOW)
+        self.assertEqual(sum(source['complete'] for source in context['sources']), 1)
+        self.assertLess(len(json.dumps(context)), 128000)
+
     def test_successful_article_requires_check_then_submit(self):
         e=self.make([TOPIC,{'action':'draft'},ARTICLE,{'action':'check'},REVIEW,{'action':'submit'}])
         self.assertEqual(e.run()['slug'],'lunar-orbit')
