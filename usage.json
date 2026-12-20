@@ -9946,6 +9946,25 @@
       "response_model": "gpt-6-luna",
       "response_status": "completed",
       "incomplete_details": null
+    },
+    {
+      "id": "030ce39a-8f77-4c16-b72c-e2cd105b72dd",
+      "run_id": "50663973993-1",
+      "time": "2026-12-20T18:35:54.426701+00:00",
+      "stage": "You are the Moon Journal editor",
+      "model": "gpt-6-luna",
+      "rates": {
+        "input": "0.10",
+        "cached_input": "0.01",
+        "output": "0.50",
+        "reservation_input": "0.125",
+        "cache_write": "0.125"
+      },
+      "pricing_checked": "2026-10-18",
+      "input_bound": 24024,
+      "output_bound": 8000,
+      "reserved_usd": "0.007003",
+      "state": "reserved"
     }
   ]
 }
