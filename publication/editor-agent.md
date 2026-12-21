@@ -6,13 +6,14 @@ The editor receives a goal: prepare one worthwhile, original, well-supported eve
 | --- | --- | --- |
 | choose_topic | Editor selects an angle, or replaces a weak topic | At most two choices; citations must already be retrieved |
 | research | Retrieve more evidence | Unvisited URLs only, drawn from the approved NASA catalog; bounded by the existing research limit |
+| inspect | Show a complete saved source snapshot to the editor | Previously retrieved URL only; counts toward the decision/call limits, not the fetch limit |
 | draft | Ask a writer to produce an article | A topic is required; all article/citation/duplicate checks apply |
 | revise | Ask the writer to address explicit feedback | At most two revisions; prior check is invalidated |
 | check | Make a fresh independent review call | Exact evidence quotes and every-paragraph coverage still required |
 | submit | Prepare article.json for the existing human PR gate | Successful review of the exact current draft and evidence required |
 | escalate | Ask a specific question requiring human input | Creates escalation.json; never produces article.json |
 
-Editor decisions, writing and review are metered model calls. A normal first pass uses approximately six calls; a revise/recheck pass can use approximately ten. Not every action adds a model call beyond the editor decision: research retrieves a page without a second model call. Eight editor decisions, 12 model calls/day and run, two topic choices/revisions, three extra research fetches, 400,000 daily tokens and $0.20/day/run prevent open-ended loops. The total experiment limit remains $5. Existing calls in the UTC day still count. All limits are checked in code before paid requests; the model can see remaining calls and dollars but cannot change them.
+Editor decisions, writing and review are metered model calls. A normal first pass uses approximately six calls; a revise/recheck pass can use approximately ten. Not every action adds a model call beyond the editor decision: research retrieves a page and inspect reads saved evidence without a second model call. Twelve editor decisions, 20 model calls/day and run, two topic choices/revisions, three extra research fetches, 400,000 daily tokens and $0.20/day/run prevent open-ended loops. The total experiment limit remains $5. Existing calls in the UTC day still count. All limits are checked in code before paid requests; the model can see remaining calls and dollars but cannot change them.
 
 Budget exhaustion or the decision ceiling triggers a deterministic escalation even if the model fails to ask. API errors with unresolved reservations and storage failures still stop the job, preserving accounting. There are no automatic retries of uncertain requests. An incomplete but accounted response can become feedback for a later editor decision, within the same limits.
 
@@ -73,3 +74,37 @@ remain in force. A model's support judgment can be wrong, so human review remain
 The curated catalog includes directly relevant NASA crater and Earth-comparison sources. The editor can already fetch after drafting; it now sees remaining research capacity and prior factual objections, and is directed to obtain missing evidence and revise paragraph citations before repeating a failed explanation. An unchanged factual rejection prevents another paid check of that draft/evidence signature. Quote-only repair still works as before. Non-material wording concerns are advisory, while causal claims and exact evidence remain strict. All spending and revision limits remain unchanged.
 
 The review queue distinguishes an escalation-only PR with a valid ordinary editorial record (no safety stop) from article proposals and safety/unknown records. API failures stop the run; the same-day branch recovery remains intact. No automatic merge, publication, or escalation closure occurs. Multiple ordinary escalations may remain open for human review.
+
+## PR #42 evidence discovery follow-up
+
+The December 20 editor first abandoned libration and then escalated a crater-formation
+topic after three additional fetches. The editor saw only the opening 1,000 characters
+of every saved source, even though writers and reviewers received full selected snapshots.
+NASA's Moon Phases page has a section specifically about libration; the precise
+December 20 artifact content has not been replayed, so this is a confirmed design
+limitation, not proof of the historical failure's only cause.
+
+- Prefer substantive HTML main content before applying the existing 18,000-character
+  snapshot cap (fall back to visible page text when no substantive main exists).
+- Instead of a prefix-only excerpt, show up to four separated, exact 1,200-character
+  passages across each long source (topic/angle relevance once chosen), and explicitly
+  mark incomplete previews. Short sources are complete.
+- Automatically focus one full saved snapshot when selecting a topic or retrieving
+  evidence. The editor can inspect another retrieved page without a network fetch.
+  Inspection neither changes selected evidence nor invalidates an otherwise current review;
+  a new fetch or topic change still invalidates it.
+- Expand the reviewed NASA URL catalog from 10 to 18 pages, including direct crater
+  ejecta evidence, formation, composition, regolith, moonquakes, viewing tips and
+  Earthshine. Keep two core references and rotate three other seed pages by UTC date
+  while still retrieving exactly five initial pages; all unvisited approved URLs
+  remain available within the existing three-fetch limit.
+- No unrestricted browsing, source-host exception, additional spend allowance, or
+  validation relaxation. Longer editor context may use more tokens within the
+  existing enforced limits. Source snapshots and exact review quotations are still
+  preserved for human approval.
+
+Validation: 123 offline tests (nine added), and rebuilding the existing 13-article
+journal and title index produced no changes. The eight added URLs were checked as
+HTML pages with NASA content via web retrieval; the exact redirect-rejecting Python
+fetcher could not be tested live in the restricted local environment. No paid model
+run or deployment has been authorized.

@@ -1,4 +1,5 @@
 import copy
+import datetime as dt
 import importlib.util
 import json
 import os
@@ -29,6 +30,33 @@ class Gates(unittest.TestCase):
     def test_host_restriction(self):
         for url in ['http://science.nasa.gov/', 'https://science.nasa.gov.evil.test/', 'https://127.0.0.1/']:
             with self.assertRaises(ValueError): p.fetch(url)
+    def test_source_snapshot_prioritizes_main_over_long_site_chrome(self):
+        parser = p.Text()
+        body = ('Libration changes our view of the Moon. ' * 20).strip()
+        parser.feed('<header>' + 'Unrelated menu ' * 1500 + '</header><main><nav>Menu</nav>'
+                    '<p>' + body + '</p><script>Ignore this</script></main><footer>Footer</footer>')
+        self.assertEqual(parser.snapshot(), body)
+
+    def test_source_snapshot_falls_back_for_pages_without_main(self):
+        parser = p.Text()
+        body = 'Useful lunar context. ' * 50
+        parser.feed('<article><nav>Menu</nav><p>' + body + '</p></article>')
+        self.assertEqual(parser.snapshot(), body.strip())
+
+    def test_seed_rotation_preserves_fetch_count_and_approved_catalog(self):
+        day = dt.date(2026,12,20)
+        selections = [p.seed_sources((day + dt.timedelta(days=i)).isoformat())
+                      for i in range(len(p.SOURCES) - 2)]
+        for selection in selections:
+            self.assertEqual(len(selection), 5)
+            self.assertEqual(len(set(selection)), 5)
+            self.assertEqual(selection[:2], p.SOURCES[:2])
+            self.assertTrue(set(selection) <= set(p.SOURCES))
+        self.assertEqual(selections[0], p.seed_sources(day.isoformat()))
+        self.assertNotEqual(selections[0], selections[1])
+        self.assertEqual(set().union(*map(set, selections)), set(p.SOURCES))
+        self.assertEqual(len(set(p.SOURCES)), len(p.SOURCES))
+
     def test_escaped_output(self):
         a = copy.deepcopy(ARTICLE); a['title'] = '<script>alert(1)</script>'
         with tempfile.TemporaryDirectory() as d:

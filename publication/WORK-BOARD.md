@@ -1,5 +1,19 @@
 # Work board
 
+## PR #42 evidence discovery follow-up
+
+- Scope approved by user: improve evidence visibility and diversify approved sources,
+  keeping factual and spending gates. Review branch `codex/pr42-editor-evidence`.
+- Prefer substantive page content; use bounded topic-aware passages, one complete
+  focused snapshot, and an inspect action for already retrieved sources. Expand
+  NASA catalog to 18 pages and rotate three of five seeds by UTC date.
+- 123 offline tests passed (nine new); rebuilt journal and title index unchanged.
+  Added URLs were checked via web retrieval. Historical artifact replay and live
+  Python fetch/model runs remain unverified; no paid run or ledger change made.
+- Code diff, test report, integration and deployment approvals are pending.
+  No production merge, deployment or escalation closure performed.
+
+
 ## Manual model evaluation
 
 - Review branch `codex/model-evaluation` adds the model inventory, call telemetry and a
