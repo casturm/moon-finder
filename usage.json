@@ -10746,6 +10746,25 @@
       "response_model": "gpt-6-luna",
       "response_status": "completed",
       "incomplete_details": null
+    },
+    {
+      "id": "825f2877-f4a8-4d4e-9e18-57ba15549e5e",
+      "run_id": "51161698657-1",
+      "time": "2026-12-22T20:28:24.777263+00:00",
+      "stage": "Independently audit every factual claim in this draft against supplied sources",
+      "model": "gpt-6-luna",
+      "rates": {
+        "input": "0.10",
+        "cached_input": "0.01",
+        "output": "0.50",
+        "reservation_input": "0.125",
+        "cache_write": "0.125"
+      },
+      "pricing_checked": "2026-10-18",
+      "input_bound": 32427,
+      "output_bound": 8000,
+      "reserved_usd": "0.008053375",
+      "state": "reserved"
     }
   ]
 }
