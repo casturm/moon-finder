@@ -1,0 +1,230 @@
+{
+  "run": {
+    "date": "2026-12-29",
+    "run_id": "52615919937-1",
+    "status": "needs-human-input",
+    "calls": [
+      {
+        "stage": "You are the Moon Journal editor",
+        "task": "editor",
+        "reservation_id": "08645b12-0d04-4bed-a6a1-e678a7362a28",
+        "model": "gpt-6-luna",
+        "state": "settled",
+        "latency_ms": 2400,
+        "usage": {
+          "input_tokens": 10566,
+          "input_tokens_details": {
+            "cache_write_tokens": 10563,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 10563
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 184,
+          "output_tokens_details": {
+            "reasoning_tokens": 97
+          },
+          "total_tokens": 10750
+        },
+        "response_id": "resp_0728f03277688f79016b3423ae459087d1a170b9b9e9b7b7f6",
+        "response_model": "gpt-6-luna",
+        "response_status": "completed",
+        "incomplete_details": null,
+        "estimated_cost_usd": "0.001412675",
+        "outcome": "completed"
+      },
+      {
+        "stage": "You are the Moon Journal editor",
+        "task": "editor",
+        "reservation_id": "0b55344f-bbf7-451a-93a3-8a9237055414",
+        "model": "gpt-6-luna",
+        "state": "settled",
+        "latency_ms": 2049,
+        "usage": {
+          "input_tokens": 12097,
+          "input_tokens_details": {
+            "cache_write_tokens": 12094,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 12094
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 260,
+          "output_tokens_details": {
+            "reasoning_tokens": 140
+          },
+          "total_tokens": 12357
+        },
+        "response_id": "resp_03dbacf35486094a016b3423b4d73487d1ba9834534cbd9d05",
+        "response_model": "gpt-6-luna",
+        "response_status": "completed",
+        "incomplete_details": null,
+        "estimated_cost_usd": "0.00164205",
+        "outcome": "completed"
+      },
+      {
+        "stage": "You are the Moon Journal editor",
+        "task": "editor",
+        "reservation_id": "878c81fe-8585-461d-aa9a-86853ab3bd4b",
+        "model": "gpt-6-luna",
+        "state": "settled",
+        "latency_ms": 1246,
+        "usage": {
+          "input_tokens": 12223,
+          "input_tokens_details": {
+            "cache_write_tokens": 12220,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 12220
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 153,
+          "output_tokens_details": {
+            "reasoning_tokens": 34
+          },
+          "total_tokens": 12376
+        },
+        "response_id": "resp_01bacf66aa6184f5016b3423bb1c9487d18a5bb8b1dd261588",
+        "response_model": "gpt-6-luna",
+        "response_status": "completed",
+        "incomplete_details": null,
+        "estimated_cost_usd": "0.0016043",
+        "outcome": "completed"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://science.nasa.gov/moon/facts/",
+        "sha256": "a1c58dd912b76098a94a9ae43a7162492d5b9d4a9259b934b5a85bc000991a09"
+      },
+      {
+        "url": "https://science.nasa.gov/moon/moon-phases/",
+        "sha256": "0755fcbb2028e70fa7544a265c4132bb19c84f67b7a978638b183f1a5144c1ea"
+      },
+      {
+        "url": "https://science.nasa.gov/moon/exploration/",
+        "sha256": "609c7d7e2b46264a7affbd04bf301957d90da808a4ba683445245e8bb6515e9c"
+      },
+      {
+        "url": "https://science.nasa.gov/moon/eclipses/",
+        "sha256": "cd70eaf865d29fb4b03889130d034886b8b3bcf807e73e9bf3a7b9b2ca0ee8c5"
+      },
+      {
+        "url": "https://science.nasa.gov/moon/moon-water-and-ices/",
+        "sha256": "671daef18a56d88987b76f33fa5247a9e4b160f4d3e63a15a162e7ab040ed8b3"
+      }
+    ],
+    "duplicate_rejections": 0,
+    "indexed_articles": 16,
+    "seed_urls": [
+      "https://science.nasa.gov/moon/facts/",
+      "https://science.nasa.gov/moon/moon-phases/",
+      "https://science.nasa.gov/moon/exploration/",
+      "https://science.nasa.gov/moon/eclipses/",
+      "https://science.nasa.gov/moon/moon-water-and-ices/"
+    ],
+    "editor_decisions": 3
+  },
+  "title_index": [
+    {
+      "title": "Why Don\u2019t Eclipses Happen Every Month?",
+      "slug": "why-dont-eclipses-happen-every-month",
+      "date": "2026-10-25",
+      "path": "publication/articles/2026-10-25.json"
+    },
+    {
+      "title": "Why the Moon Is Sometimes Visible During the Day",
+      "slug": "why-the-moon-is-sometimes-visible-during-the-day",
+      "date": "2026-10-26",
+      "path": "publication/articles/2026-10-26.json"
+    },
+    {
+      "title": "Why a Lunar Month Is Longer Than the Moon\u2019s Orbit",
+      "slug": "why-lunar-month-longer-than-moons-orbit",
+      "date": "2026-11-11",
+      "path": "publication/articles/2026-11-11.json"
+    },
+    {
+      "title": "The Moon Has Tides Too\u2014But They Don\u2019t Look Like Earth\u2019s",
+      "slug": "moon-tides-earth-gravity-lunar-scarps",
+      "date": "2026-11-15",
+      "path": "publication/articles/2026-11-15.json"
+    },
+    {
+      "title": "Where Moon Water Hides\u2014and Why It Is Hard to Use",
+      "slug": "where-moon-water-hides-and-why-it-is-hard-to-use",
+      "date": "2026-11-18",
+      "path": "publication/articles/2026-11-18.json"
+    },
+    {
+      "title": "Why the Moon\u2019s Far Side Is Not Its Dark Side",
+      "slug": "why-the-moons-far-side-is-not-its-dark-side",
+      "date": "2026-11-21",
+      "path": "publication/articles/2026-11-21.json"
+    },
+    {
+      "title": "Why the Moon Turns Red During a Total Lunar Eclipse",
+      "slug": "why-moon-turns-red-total-lunar-eclipse",
+      "date": "2026-11-24",
+      "path": "publication/articles/2026-11-24.json"
+    },
+    {
+      "title": "What Lunar Craters Reveal About the Moon\u2019s History",
+      "slug": "what-lunar-craters-reveal-about-the-moons-history",
+      "date": "2026-12-03",
+      "path": "publication/articles/2026-12-03.json"
+    },
+    {
+      "title": "How Meteoroid Impacts Set Lunar Water in Motion",
+      "slug": "meteoroid-impacts-release-lunar-water",
+      "date": "2026-12-04",
+      "path": "publication/articles/2026-12-04.json"
+    },
+    {
+      "title": "Why Full Moons Rise Around Sunset",
+      "slug": "why-full-moons-rise-around-sunset",
+      "date": "2026-12-09",
+      "path": "publication/articles/2026-12-09.json"
+    },
+    {
+      "title": "How Scientists Identify Fresh Impact Craters on the Moon",
+      "slug": "identifying-fresh-lunar-impact-craters",
+      "date": "2026-12-10",
+      "path": "publication/articles/2026-12-10.json"
+    },
+    {
+      "title": "What the Moon\u2019s Exosphere Can\u2014and Can\u2019t\u2014Do",
+      "slug": "moons-exosphere-can-and-cant-do",
+      "date": "2026-12-14",
+      "path": "publication/articles/2026-12-14.json"
+    },
+    {
+      "title": "Why the Moon\u2019s Surface Swings Between Extreme Heat and Cold",
+      "slug": "moon-surface-extreme-heat-cold",
+      "date": "2026-12-19",
+      "path": "publication/articles/2026-12-19.json"
+    },
+    {
+      "title": "What Moonquakes Reveal About a Moon Still Cooling",
+      "slug": "what-moonquakes-reveal-about-a-moon-still-cooling",
+      "date": "2026-12-21",
+      "path": "publication/articles/2026-12-21.json"
+    },
+    {
+      "title": "Earthshine: Why the Dark Part of a Crescent Moon Glows",
+      "slug": "earthshine-dark-part-crescent-moon",
+      "date": "2026-12-22",
+      "path": "publication/articles/2026-12-22.json"
+    },
+    {
+      "title": "How Apollo Moon Rocks Helped Reveal the Moon\u2019s Origins",
+      "slug": "apollo-moon-rocks-moons-origins",
+      "date": "2026-12-25",
+      "path": "publication/articles/2026-12-25.json"
+    }
+  ],
+  "rejections": []
+}
