@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-29",
+  "status": "needs-human-input",
+  "question": "Spending safety control stopped editing: Ledger returned a version superseded by an acknowledged write; verify current ledger history before rerunning. Do not reconcile from this stale read.",
+  "topic": {
+    "topic": "How the Moon\u2019s Apparent Wobble Lets Us See More of It",
+    "angle": "Explain how the Moon\u2019s elliptical orbit and tilted viewing geometry make it seem to nod and roll, revealing small portions beyond the hemisphere normally facing Earth\u2014without implying that we can see the entire far side.",
+    "source_urls": [
+      "https://science.nasa.gov/moon/moon-phases/"
+    ]
+  },
+  "feedback": [],
+  "review_issues": [],
+  "decisions": [
+    {
+      "step": 1,
+      "action": "inspect",
+      "reason": "NASA\u2019s preview directly describes lunar libration, an uncovered topic that can support an article about how the Moon\u2019s apparent wobble lets observers see slightly more than one hemisphere over time. The saved snapshot is incomplete, so inspect it before deciding whether the evidence is sufficient.",
+      "result": "completed"
+    },
+    {
+      "step": 2,
+      "action": "choose_topic",
+      "reason": "NASA\u2019s complete Moon Phases snapshot directly explains libration and its causes, supporting an uncovered evergreen article without another research fetch.",
+      "result": "completed"
+    },
+    {
+      "step": 3,
+      "action": "draft",
+      "reason": "The chosen topic is uncovered, and the complete NASA Moon Phases snapshot directly supports the explanation of libration and its limits."
+    }
+  ],
+  "article_proposed": false,
+  "draft_available": false,
+  "factual_review_complete": false,
+  "reviewer_factual_verdict_passed": false,
+  "evidence_validation_passed": false,
+  "stop": {
+    "code": "ledger-consistency",
+    "observed_file_sha": "cf976e659b04fa1728ed90b48e206a2f950878e0",
+    "acknowledged_write": {
+      "file_sha": "591a6adb785029fa2a8c0ad84b41cfdf0bee2cbf",
+      "commit_sha": "63221bc0d4218060b9141b0b9dde1fbc984f2f9c",
+      "started": "2026-12-29T21:18:52.682256+00:00",
+      "method": "PUT",
+      "path": "/repos/casturm/moon-finder/contents/usage.json",
+      "status": 200,
+      "request_id": "EC96:255C2A:126BB65:35D260D:6B3423BC",
+      "etag": "\"14b712db2cdd21a011fa5ead7f4e2e9c35be0b3a9a4552bda5aa0e850dc3e075\"",
+      "server_date": "Tue, 29 Dec 2026 21:18:54 GMT"
+    }
+  },
+  "next_action": "Compare ledger-diagnostics.jsonl with current usage.json and immutable ledger commits before rerunning. Do not reconcile solely because of a stale read. The saved draft is not approved for publication by this run."
+}
