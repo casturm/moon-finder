@@ -1,0 +1,127 @@
+{
+  "date": "2027-01-01",
+  "status": "needs-human-input",
+  "question": "Editor decision limit reached. Review the saved draft, evidence and feedback.",
+  "topic": {
+    "topic": "How the Moon\u2019s Dark Maria Formed",
+    "angle": "Explain how enormous impacts created basins that later filled with lava, leaving the broad dark plains visible to the naked eye today; distinguish these solidified volcanic flows from seas of liquid water.",
+    "source_urls": [
+      "https://science.nasa.gov/moon/viewing-tips/"
+    ]
+  },
+  "feedback": [
+    "Check the current draft before another revision"
+  ],
+  "review_issues": [],
+  "decisions": [
+    {
+      "step": 1,
+      "action": "inspect",
+      "reason": "This source contains promising evidence about the Moon\u2019s dark maria, but its incomplete preview should be inspected before choosing the topic.",
+      "result": "completed"
+    },
+    {
+      "step": 2,
+      "action": "choose_topic",
+      "reason": "The inspected NASA source directly supports the basin-and-lava explanation, and this topic is distinct from the existing crater-history and lunar-volcanism coverage.",
+      "result": "completed"
+    },
+    {
+      "step": 3,
+      "action": "draft",
+      "reason": "The inspected NASA source directly supports the basin-and-lava explanation and clarifies that the maria are solidified flows, not liquid seas. Ask the writer to ground the article in this source and avoid claims it does not support.",
+      "result": "needs-work",
+      "feedback": [
+        "Article must have 250\u2013650 words"
+      ]
+    },
+    {
+      "step": 4,
+      "action": "revise",
+      "reason": "The draft is below the required 250\u2013650 words; expand it using the inspected NASA source without adding unsupported claims.",
+      "result": "needs-work",
+      "feedback": [
+        "Check the current draft before another revision"
+      ]
+    },
+    {
+      "step": 5,
+      "action": "check",
+      "reason": "The revised draft is ready for its first independent factual and editorial review; check it before making any further changes.",
+      "result": "needs-work",
+      "feedback": [
+        "Article must have 250\u2013650 words"
+      ]
+    },
+    {
+      "step": 6,
+      "action": "revise",
+      "reason": "The draft needs to meet the 250\u2013650-word requirement; the inspected NASA source supports a modest expansion with relevant details.",
+      "result": "needs-work",
+      "feedback": [
+        "Check the current draft before another revision"
+      ]
+    },
+    {
+      "step": 7,
+      "action": "check",
+      "reason": "The draft was revised after its prior review; check this latest version before making any further changes.",
+      "result": "needs-work",
+      "feedback": [
+        "Article must have 250\u2013650 words"
+      ]
+    },
+    {
+      "step": 8,
+      "action": "revise",
+      "reason": "The latest draft still needs to meet the 250\u2013650-word requirement. Expand it with relevant, source-supported detail from NASA\u2019s inspected page, without adding unsupported claims.",
+      "result": "needs-work",
+      "feedback": [
+        "Check the current draft before another revision"
+      ]
+    },
+    {
+      "step": 9,
+      "action": "check",
+      "reason": "The latest revision followed prior reviews, so independently check this version before making any further changes.",
+      "result": "needs-work",
+      "feedback": [
+        "Article must have 250\u2013650 words"
+      ]
+    },
+    {
+      "step": 10,
+      "action": "revise",
+      "reason": "The draft has repeatedly missed the minimum length. Make a substantive expansion rather than rephrasing: bring it to 250\u2013400 words by explaining the impact-basin-to-lava sequence step by step and adding a grounded comparison of the dark maria and lighter highlands, using only the inspected NASA source. Retain the source citation for each supported paragraph and add no unsupported dates or claims.",
+      "result": "needs-work",
+      "feedback": [
+        "Check the current draft before another revision"
+      ]
+    },
+    {
+      "step": 11,
+      "action": "check",
+      "reason": "The latest draft has been substantively expanded after repeated length feedback. Independently review this version before making any further changes.",
+      "result": "needs-work",
+      "feedback": [
+        "Article must have 250\u2013650 words"
+      ]
+    },
+    {
+      "step": 12,
+      "action": "revise",
+      "reason": "The latest review still flags the 250\u2013650-word requirement. Make a substantive expansion to 280\u2013350 words, explaining the impact-basin-to-lava sequence and comparing the dark maria with the lighter highlands using only the inspected NASA source; retain citations and add no unsupported claims.",
+      "result": "needs-work",
+      "feedback": [
+        "Check the current draft before another revision"
+      ]
+    }
+  ],
+  "article_proposed": false,
+  "draft_available": true,
+  "factual_review_complete": false,
+  "reviewer_factual_verdict_passed": false,
+  "evidence_validation_passed": false,
+  "stop": null,
+  "next_action": "Resolve the editorial question before a new proposal run. The saved draft is not approved for publication by this run."
+}
